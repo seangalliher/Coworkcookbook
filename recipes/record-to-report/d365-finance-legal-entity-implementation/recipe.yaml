@@ -1,0 +1,58 @@
+id: d365-finance-legal-entity-implementation
+title: D365 Finance Legal Entity Implementation
+summary: >-
+  Guarded, evidence-driven Cowork skill that orchestrates an end-to-end Dynamics 365 Finance legal-entity implementation — configuring GL, AP, AR, bank, and tax from a reference company with independent validation, a live control workbook, HTML dashboard, and readiness report.
+business_value: >-
+  Turns a multi-week Dynamics 365 Finance company setup into a governed, repeatable workflow with strict separation between configuration and independent validation. Protects shared and reference-company setup, gates posting and external actions behind explicit approvals, and produces an audit-ready control workbook, live HTML dashboard, and readiness report.
+plugin: dynamics-365-erp
+process_tags:
+  - record-to-report/define-accounting-policies/develop-company-structure
+  - record-to-report/define-accounting-policies/develop-chart-of-accounts-strategy
+  - record-to-report/define-accounting-policies/develop-financial-period-strategy
+  - record-to-report/define-accounting-policies/develop-currency-policies
+  - record-to-report/define-accounting-policies/define-posting-policies
+  - record-to-report/define-accounting-policies/define-banking-policies
+  - record-to-report/define-accounting-policies/develop-tax-strategy
+  - administer-to-operate/implement-solutions/implement-cloud-solutions
+recipe_type: prompt+skill
+difficulty: advanced
+mutates_data: true
+min_plugin_version: "1.0.0"
+generated_by: human
+reviewed_by: seangalliher
+status: verified
+last_verified_on: "2026-10-14"
+verified_against_cowork_build: "m365.cloud.microsoft 2026-10-14"
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb:
+    - Excel
+    - Word
+    - PDF
+    - Communications
+  plugin:
+    - plugin: dynamics-365-erp
+      action: data_find_entity_type
+    - plugin: dynamics-365-erp
+      action: data_get_entity_metadata
+    - plugin: dynamics-365-erp
+      action: data_find_entities_sql
+    - plugin: dynamics-365-erp
+      action: data_create_entities
+    - plugin: dynamics-365-erp
+      action: data_update_entities
+  custom:
+    - d365-finance-legal-entity-implementation
+prerequisites:
+  - Copilot Cowork access with Microsoft 365 file (Excel, Word, PDF), Teams, and artifact capabilities
+  - Install the d365-finance-legal-entity-implementation skill — either upload the packaged skill ZIP or drop the skill folder at Documents/Cowork/skills/d365-finance-legal-entity-implementation/ in your OneDrive
+  - Cowork Dynamics 365 ERP plugin enabled and connected to an authorized sandbox Dynamics 365 Finance environment
+  - Appropriate Dynamics 365 Finance security roles to read reference-company setup and create/configure legal-entity, ledger, GL, AP, AR, bank, and tax entities
+  - A restricted Microsoft Teams channel or approved SharePoint workspace for the live control workbook, blackboard, evidence register, and readiness deliverables
+youtube: []
+authors:
+  - github: seangalliher
+    name: Sean Galliher
+created: "2026-10-14"
+version: "1.0.0"
