@@ -54,8 +54,8 @@ A complete, evidence-backed Dynamics 365 Finance legal-entity implementation and
 
 The `skill/` folder ships with two companion reference files under `skill/references/` that ground payload construction and validation scoring:
 
-- `references/implementation-register.md` — Canonical work-item register (`W00`–`W99`), state transitions, acceptance test matrix (`A00`–`A99`), evidence codes (`E0`–`E10`), posting-gate checklist, defect severity model (`S1`–`S4`), and verdict rules.
-- `references/dynamics-finance-learnings.md` — Field-tested Dynamics 365 Finance OData execution rules covering entity metadata discovery, query-before-retry recovery, identity-only legal-entity creation, business-lookup ledger association, `DataArea` number sequences, pre-seeded blank reference updates, AR parameter form waivers, fictitious bank safeguards, non-statutory demo tax setup, and honest degradation when posting or non-admin form sessions are unavailable.
+- [`references/implementation-register.md`](skill/references/implementation-register.md) — Canonical work-item register (`W00`–`W99`), state transitions, acceptance test matrix (`A00`–`A99`), evidence codes (`E0`–`E10`), posting-gate checklist, defect severity model (`S1`–`S4`), and verdict rules.
+- [`references/dynamics-finance-learnings.md`](skill/references/dynamics-finance-learnings.md) — Field-tested Dynamics 365 Finance OData execution rules covering entity metadata discovery, query-before-retry recovery, identity-only legal-entity creation, business-lookup ledger association, `DataArea` number sequences, pre-seeded blank reference updates, AR parameter form waivers, fictitious bank safeguards, non-statutory demo tax setup, and honest degradation when posting or non-admin form sessions are unavailable.
 
 ## Skills used
 
