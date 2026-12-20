@@ -1,0 +1,1 @@
+Using the Dynamics 365 ERP plugin against legal entity USMF, list vendor invoices due in the next 7 days and flag any on payment hold. Do not modify any data. If the tenant has no open invoices, honestly report that and stop.

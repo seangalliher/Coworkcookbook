@@ -1,0 +1,31 @@
+id: zz-automated-integration-test-please-ignore
+title: Zz automated integration test (please ignore)
+summary: >-
+  Automated end-to-end check of community submissions. Safe to close.
+business_value: >-
+  Cuts the Monday payment-run prep from an hour to ten minutes and avoids late fees.
+plugin: dynamics-365-erp
+process_tags:
+- source-to-pay
+recipe_type: prompt+skill
+difficulty: beginner
+mutates_data: true
+generated_by: human
+reviewed_by: seangalliher
+status: draft
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb:
+  - Excel
+  plugin: []
+  custom:
+  - zz-integration-skill
+prerequisites:
+- Copilot Cowork access
+youtube: []
+authors:
+- github: anonymous
+  name: Integration Test
+created: '2026-12-20'
+version: 1.0.0
