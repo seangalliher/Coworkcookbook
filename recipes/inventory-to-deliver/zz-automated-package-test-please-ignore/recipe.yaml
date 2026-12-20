@@ -1,0 +1,27 @@
+id: zz-automated-package-test-please-ignore
+title: Zz automated package test (please ignore)
+summary: >-
+  Summarize aged inventory by warehouse and suggest what to clear first.
+plugin: none
+process_tags:
+- inventory-to-deliver
+recipe_type: prompt
+difficulty: beginner
+mutates_data: false
+generated_by: human
+reviewed_by: seangalliher
+status: draft
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb:
+  - Excel
+  plugin: []
+  custom: []
+prerequisites:
+- Copilot Cowork access
+authors:
+- github: someone
+  name: Some One
+created: '2026-01-02'
+version: 1.0.0
