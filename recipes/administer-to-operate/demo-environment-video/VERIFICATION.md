@@ -22,4 +22,4 @@ The example video, *Dynamics 365 Sales: A Seller's Day* (3:02), was produced wit
 
 ## Status
 
-Draft. The packaged skill (1.0.0-beta) passes its offline self-test on synthetic screens; the example run above used the same workflow and scripts before they were packaged. Please report results from your own environment through the cookbook's GitHub issues.
+Verified 2026-12-18 by the example run above, which used the same workflow and scripts before they were packaged. The packaged skill (1.0.0-beta) passes its offline self-test on synthetic screens and has not yet been run in other environments. Please report results from your own environment through the cookbook's GitHub issues.
