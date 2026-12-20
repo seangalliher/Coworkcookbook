@@ -52,8 +52,19 @@ def main() -> int:
     recipe_yamls = list(RECIPES.rglob("recipe.yaml"))
     if not recipe_yamls:
         print("WARNING: no recipes found.")
+    seen_ids: dict[str, Path] = {}
     for ry in recipe_yamls:
         rel = ry.relative_to(ROOT)
+        # The catalog treats every recipe.yaml it finds as a recipe, so one tucked inside a skill folder
+        # (or anywhere else) would be published as an extra, possibly forged, recipe.
+        if len(ry.relative_to(RECIPES).parts) != 3:
+            errors.append(f"{rel}: recipe.yaml must sit at recipes/<area>/<id>/recipe.yaml")
+            continue
+        # The catalog writes data/recipes/<id>.json, so an id reused in another area would overwrite a recipe.
+        rid = ry.parent.name
+        if rid in seen_ids:
+            errors.append(f"{rel}: id '{rid}' is already used by {seen_ids[rid].relative_to(ROOT)}")
+        seen_ids[rid] = ry
         try:
             data = load_yaml(ry)
         except Exception as ex:  # noqa: BLE001
