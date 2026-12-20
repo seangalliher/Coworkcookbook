@@ -230,6 +230,7 @@ def build(folder, out_dir, audience=None, inputs=None, outputs=None, data_change
         "8. Drag `%s`%s into the Goal box and wait until each shows as a link (a `github.com/user-attachments/files/...` link for the ZIP)." % (zname, " and the screenshots" if shots else ""),
         "9. Check all five fields are filled, then click **Create**. The issue is public.", "",
         "Security problems go through the repo's private security reporting, never a public issue.", "",
+        "**No GitHub account?** Upload `%s` at https://coworkcookbook.com/submit (choose \"Upload a recipe package\"), press Check my recipe, then Submit for review." % zname, "",
         "-----8<----- Goal -----8<-----", goal_full.rstrip("\n"), "-----8<----- end -----8<-----", "",
         "-----8<----- Inputs / outputs -----8<-----", io_text.rstrip("\n"), "-----8<----- end -----8<-----", "",
     ]

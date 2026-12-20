@@ -118,3 +118,9 @@ only when the URL stays under 8,000 characters - GitHub issue forms may ignore `
 Goal text in `issue-manual.md` is the source of truth). Tell the person to open the link,
 fill the five fields, tick the one Data safety box, drag in the ZIP and screenshots, and click
 Create.
+
+**No GitHub account, or no browser?** The recipe ZIP can also be uploaded at
+https://coworkcookbook.com/submit ("Upload a recipe package", optionally with a name and GitHub
+handle). The site re-validates it, saves it as a draft whatever `status` it says, scans for
+secrets and personal data, and a bot opens a draft pull request for the maintainer. The
+person presses "Check my recipe", then "Submit for review", and gets the pull request link.
