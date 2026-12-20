@@ -7,9 +7,9 @@ compatibility: Microsoft 365 Copilot Cowork with the local browser (simple_brows
 metadata:
   category: productivity
   icon: BookAdd
-  version: "1.0.0-beta"
+  version: "1.0.1-beta"
   author: Sean Galliher
-  updated: "2026-12-19"
+  updated: "2026-12-20"
 ---
 # Submit a recipe to the Cowork Cookbook
 
@@ -82,6 +82,9 @@ fields, browser steps, manual fallback).
    approval (intention `form_submit_with_pii`), then read back the issue URL and number.
 9. **Fallback.** No browser, the person prefers to post it themselves, or two failures on one
    step: stop browsing and hand over the ZIP, `issue-manual.md` and the prefilled link (§4).
+   Also tell them the ZIP can be uploaded at https://coworkcookbook.com/submit ("Upload a
+   recipe package"); that needs no GitHub account, and the site re-checks it and queues a
+   draft for the maintainer.
 
 ## Output Format
 - Issue URL and number (or "manual submission files ready" with their `output/` names)

@@ -41,11 +41,12 @@ safety checkbox), which GitHub or the cookbook can change. Feedback welcome via 
   e-mails, phone numbers, tenant IDs, org URLs, internal markers and names for you to remove
   or confirm. It also looks at every screenshot for visible account or tenant details.
 - **Will** mark submissions `status: draft`; the maintainer reviews and verifies recipes.
-- **Won't** open pull requests or push to the repo (cookbook v1 is maintainer-curated), file
-  security problems publicly, or invent screenshots or results.
+- **Won't** open pull requests or push to the repo itself, file security problems publicly,
+  or invent screenshots or results.
 - File uploads: Cowork's browser cannot attach files itself, so it asks you to drag the recipe
   ZIP and screenshots into the issue's Goal box. If the browser isn't available, you get the
-  ZIP, a ready-to-paste `issue-manual.md` and a prefilled link to submit it yourself.
+  ZIP, a ready-to-paste `issue-manual.md` and a prefilled link to submit it yourself. With no
+  GitHub account you can upload the same ZIP at https://coworkcookbook.com/submit instead.
 
 Everything you submit is public, under CC-BY-4.0 (content) and MIT (code), as the cookbook's
 contribution terms state.
