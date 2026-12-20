@@ -33,7 +33,7 @@ Turns hours of screen recording, editing and voiceover into one Cowork request. 
 
 ## Step-by-step
 
-1. Install the skill from the `skill/` folder of this recipe (or the `demo-environment-video-1.0.0-beta.zip` package), so the folder lands at `Documents/Cowork/skills/demo-environment-video/`.
+1. Install the skill from the `skill/` folder of this recipe (or use **Download skill package** on the recipe page), so the folder lands at `Documents/Cowork/skills/demo-environment-video/`.
 2. In your browser, sign in to your demo environment with the demo account.
 3. Start a new Cowork task and paste the prompt from `prompt.md`, filling in your environment URL, audience and 3–6 storyline beats. Name one "hero" record to follow through the story.
 4. Answer any sign-in or approval prompts when Cowork hands you the browser tab.
