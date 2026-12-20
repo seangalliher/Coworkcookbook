@@ -1,0 +1,27 @@
+id: submission-workflow-test-do-not-merge
+title: Submission workflow test do not merge
+summary: >-
+  Test only. Summarize two fictional invoice statuses without connecting to a live system.
+plugin: none
+process_tags:
+- source-to-pay
+recipe_type: prompt
+difficulty: beginner
+mutates_data: false
+generated_by: human
+reviewed_by: seangalliher
+status: draft
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb: []
+  plugin: []
+  custom: []
+prerequisites:
+- Copilot Cowork access
+youtube: []
+authors:
+- github: anonymous
+  name: Cookbook submission test
+created: '2026-12-20'
+version: 1.0.0

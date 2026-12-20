@@ -1,0 +1,1 @@
+For this test, use only the following sample data. Invoice A is open and invoice B is paid. List the unpaid invoice in a two-column table with invoice number and status. Do not access external systems.
