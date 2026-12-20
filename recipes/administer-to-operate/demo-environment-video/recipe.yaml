@@ -1,0 +1,34 @@
+id: demo-environment-video
+title: Demo Environment Video
+summary: >-
+  A Copilot Cowork skill that records a narrated, captioned demo video of your own demo environment: it prepares the demo data, captures real click-by-click screens in your browser, and renders a polished 1440p MP4.
+business_value: >-
+  Turns hours of screen recording, editing and voiceover into one Cowork request. Solution engineers and partners get a repeatable, customer-ready demo video built only from real screens of their own environment, with click highlights, captions and an honest record of what was changed.
+plugin: none
+process_tags:
+  - administer-to-operate/administer-system-features/configure-and-manage-copilot-capabilities
+recipe_type: prompt+skill
+difficulty: intermediate
+mutates_data: true
+generated_by: copilot
+reviewed_by: seangalliher
+status: draft
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb: []
+  plugin: []
+  custom:
+    - demo-environment-video
+prerequisites:
+  - Copilot Cowork access, with the local browser connected to Cowork
+  - A demo or trial environment you are allowed to change (fictional data only), never a production or corporate org
+  - "Your browser signed in to that demo environment with the demo account; Cowork hands the tab back to you for any sign-in, MFA or consent"
+  - Install the demo-environment-video skill - drop the skill folder at Documents/Cowork/skills/demo-environment-video/ in your OneDrive, or publish it as a Cowork plugin and turn it on under + > Customize
+  - "No Dynamics 365 plugin is required: the skill works through the browser. If you use a Dynamics 365 plugin, confirm it points at the same demo org"
+youtube: []
+authors:
+  - github: seangalliher
+    name: Sean Galliher
+created: "2026-12-19"
+version: "1.0.0"

@@ -1,0 +1,437 @@
+{
+ "_help": "Templates used by scripts/new_project.py. Contoso is a fictional placeholder.",
+ "STATE.md": "# {TITLE} — working state (resume file)\n\nUpdate this file after every step that changes the environment or produces a file. When the user\nsays \"continue\", read it first and resume at the first unchecked item. Keep org IDs and record IDs\nhere only (never in the video, captions or notes).\n\n## Environment identity (verified before any write)\n- Demo environment URL: {ENV_URL}\n- Signed-in account shown in the browser: <demo account, verified on screen YYYY-MM-DD HH:MM>\n- Org / environment name read from the app (Settings > About, or the WhoAmI / environment page): <...>\n- Cowork connectors pointing at this org? <yes: name / no: browser only>. Corporate/production org connected? <must be no for writes>\n\n## Browser budget\n- Failed browser actions this turn: 0 / ~20 observed (not a documented limit; shared with sub-agents). Read DOM before acting; max 8 actions per call;\n  navigate_to / create_tab / select_tab alone; no auto-retry; after 2 failures on one control, switch approach.\n- Tab id: <id>\n\n## Storyline (beats) and hero record\n1. <beat> — screen: <app area> — on-camera action: <click/type> — proof of result: <what appears>\n- Hero record: <name> (fictional demo data) — on-camera update: <field -> value>\n\n## Data preparation (each with read-back)\n- [ ] <change> — read back via <API GET / list view / screenshot name>: <result>\n- AI/agent dry runs: <feature> -> <works | error: cause; left out of the video>\n\n## Captures (captures/, 1024x768, sequential real states)\n- [ ] c01_full_before ... (full screen before zoom; before/after each click; partial typing; submit -> loading -> answer)\n\n## Production\n- [ ] script.json (one sentence per turn, grounded in captures) -> host-PodcastGenerate (single_host, natural speed)\n- [ ] audio.py decode / voice / align / pace / master (-14 LUFS, TP <= -1.5) [+ mix.py music / mix]\n- [ ] captions_split.py -> SRT + cues.json; shots.json; masks.json reviewed on every capture\n- [ ] film.py --sheet + stills reviewed (zooms, click rings, masks, captions)\n- [ ] render -> video.py mux -> verify.py PASS -> thumbnail -> presenter notes (from PRESENTER-NOTES.md; keep the AI-voice line)\n- [ ] package.py zip (stored) + check PASS -> CopyArtifact to output/ (ok: true) [+ player ZIP]\n\n## Changes made in the environment (report these)\n- <date> <record/feature>: <change> (verified: <how>)\n\n## Delivered\n- <file> sha256 <...> bytes <...>\n",
+ "PRESENTER-NOTES.md": "# {TITLE} - Presenter Notes\n\nNarrated with an AI voice. Recorded in a demo environment with fictional data.\n\n## About this video\n- Length: <m:ss>. Voice: <voice name> (synthetic narration, natural speed). Captions: burned in + SRT.\n- Play the MP4 inside the delivered ZIP.\n- Waiting time for AI answers is shortened where the video says so.\n\n## Chapters\n| Time | On screen | Talking point | Real vs. prepared |\n|---|---|---|---|\n| 0:00 | Title card | <one line> | - |\n| <m:ss> | <app area / record> | <one line, grounded in the capture> | <real captured state / prepared demo data> |\n\n## Environment changes made for this demo\n- <record/feature>: <change> (verified: <how>). No IDs, no URLs.\n\n## Left out and why\n- <feature>: <reason, e.g. errored in the dry run; not faked>\n\n## Posting description (if you share the video)\n<One or two sentences about what the video shows.> Recorded in a demo environment with fictional\ndata. Narrated with an AI voice.\n",
+ "script.json": {
+  "_help": "Narration source of truth. One SENTENCE per turn gives clean, alignable gaps from host-PodcastGenerate. Each phrase is a timing anchor for visuals ('@turn.k' in shots.json) and captions. 'speak' is what the voice says (numbers written out); 'caption' is what the eye reads (omit when identical). Every claim must be visible in a capture. About 2.6-3 words per second of finished video for an app walkthrough (screens need breathing room). Contoso is a fictional placeholder.",
+  "title": "Contoso CRM - A Seller's Morning",
+  "filename": "contoso-crm-a-sellers-morning-narration",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "lead_in": 1.2,
+  "tail": 2.8,
+  "turn_pause": 0.45,
+  "turns": [
+   {
+    "id": "intro",
+    "beat": "Title card: who, where, what you'll see",
+    "phrases": [
+     {
+      "speak": "Here's a seller's morning in Contoso CRM,"
+     },
+     {
+      "speak": "recorded in a demo environment with fictional data.",
+      "pause_after": 0.4
+     }
+    ]
+   },
+   {
+    "id": "wl1",
+    "beat": "Chapter 1: the work list (full screen, then zoom)",
+    "phrases": [
+     {
+      "speak": "The work list shows what's due today."
+     }
+    ]
+   },
+   {
+    "id": "wl2",
+    "beat": "Click a filter on camera",
+    "phrases": [
+     {
+      "speak": "A quick filter narrows it to phone calls."
+     }
+    ]
+   },
+   {
+    "id": "hero1",
+    "beat": "Open the hero record",
+    "phrases": [
+     {
+      "speak": "The Northwind renewal is at the top,"
+     },
+     {
+      "speak": "so let's open it."
+     }
+    ]
+   },
+   {
+    "id": "ai1",
+    "beat": "Ask the assistant (real answer, waiting time shortened)",
+    "phrases": [
+     {
+      "speak": "Next, a plain-language question about the deal."
+     }
+    ]
+   },
+   {
+    "id": "ai2",
+    "beat": "Point at the answer",
+    "phrases": [
+     {
+      "speak": "The answer cites the records it used,"
+     },
+     {
+      "speak": "so it's easy to check."
+     }
+    ]
+   },
+   {
+    "id": "up1",
+    "beat": "On-camera update and save",
+    "phrases": [
+     {
+      "speak": "Update the next step, save,"
+     },
+     {
+      "speak": "and the work list moves on."
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "beat": "End card: one-line value + where it was recorded",
+    "phrases": [
+     {
+      "speak": "The whole morning, in one place."
+     }
+    ]
+   }
+  ]
+ },
+ "shots.json": {
+  "_help": "Timeline for film.py. Times: a number = seconds from the shot start, or '@turn.k' = start of phrase k of a script turn, '@turn.k.e' = its end, plus/minus an offset ('@wl2.0+0.6'). Coordinates are SOURCE pixels of the 1024x768 capture. A shot starts where the previous one ends. Screen shots: states (image changes), camera (full / [x0,y0,x1,y1] zoom, dur), cursor (glide targets), clicks (amber ring at the REAL control), highlights (amber outline t0..t1), labels (action chip), chapter (left panel shown at full view). Cards: title / chapter / end with a, b, c text. See references/production.md. ai_voice_disclosure (default true): film.py draws a small 'Narrated with an AI voice' line on the end card; set false only for a silent talk-over render, or a string to reword it.",
+  "window_title": "Contoso CRM  ·  Demo environment",
+  "source_size": [
+   1024,
+   768
+  ],
+  "end": "@close.0.e+2.5",
+  "ai_voice_disclosure": true,
+  "shots": [
+   {
+    "kind": "title",
+    "start": 0,
+    "end": "@intro.1.e+0.3",
+    "a": "CONTOSO CRM",
+    "b": "A seller's morning",
+    "c": "Work list  ·  Assistant  ·  Record update"
+   },
+   {
+    "kind": "chapter",
+    "end": "@wl1.0-0.3",
+    "a": "01",
+    "b": "Start with the work list",
+    "c": "What's due today, one click from the record."
+   },
+   {
+    "kind": "screen",
+    "end": "@hero1.1.e+0.3",
+    "chapter": {
+     "num": "01",
+     "kicker": "Work list",
+     "headline": "Today's work",
+     "body": "Steps due today, with the record one click away."
+    },
+    "states": [
+     {
+      "t": 0,
+      "img": "captures/c01_full.webp"
+     },
+     {
+      "t": "@wl2.0+0.9",
+      "img": "captures/c02_filtered.webp"
+     },
+     {
+      "t": "@hero1.1+0.2",
+      "img": "captures/c03_record.webp"
+     }
+    ],
+    "camera": [
+     {
+      "t": 0,
+      "view": "full"
+     },
+     {
+      "t": "@wl1.0+0.4",
+      "view": [
+       40,
+       120,
+       520,
+       520
+      ],
+      "dur": 1.1
+     },
+     {
+      "t": "@wl2.0+1.4",
+      "view": "full",
+      "dur": 1.0
+     }
+    ],
+    "cursor": [
+     {
+      "t": 0,
+      "x": 600,
+      "y": 420
+     },
+     {
+      "t": "@wl2.0+0.6",
+      "x": 355,
+      "y": 68
+     },
+     {
+      "t": "@hero1.1+0.1",
+      "x": 200,
+      "y": 200
+     }
+    ],
+    "clicks": [
+     {
+      "t": "@wl2.0+0.6",
+      "x": 355,
+      "y": 68
+     },
+     {
+      "t": "@hero1.1+0.1",
+      "x": 200,
+      "y": 200
+     }
+    ],
+    "highlights": [
+     {
+      "t0": "@wl1.0+0.5",
+      "t1": "@wl1.0.e+0.3",
+      "box": [
+       56,
+       150,
+       500,
+       260
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": 0,
+      "text": "Work list"
+     },
+     {
+      "t": "@wl2.0+0.4",
+      "text": "Click · Filter"
+     },
+     {
+      "t": "@hero1.1",
+      "text": "Click · Northwind renewal"
+     }
+    ]
+   },
+   {
+    "kind": "chapter",
+    "end": "@ai1.0-0.3",
+    "a": "02",
+    "b": "Ask the assistant",
+    "c": "Real answer from this demo environment. Waiting time shortened."
+   },
+   {
+    "kind": "screen",
+    "end": "@ai2.1.e+0.3",
+    "chapter": {
+     "num": "02",
+     "kicker": "Assistant",
+     "headline": "Ask in plain language",
+     "body": "Waiting time shortened."
+    },
+    "states": [
+     {
+      "t": 0,
+      "img": "captures/c04_prompt.webp"
+     },
+     {
+      "t": "@ai1.0+1.0",
+      "img": "captures/c05_answer.webp"
+     }
+    ],
+    "camera": [
+     {
+      "t": 0,
+      "view": "full"
+     },
+     {
+      "t": "@ai2.0",
+      "view": [
+       300,
+       300,
+       1000,
+       600
+      ],
+      "dur": 1.1
+     }
+    ],
+    "cursor": [
+     {
+      "t": 0,
+      "x": 500,
+      "y": 600
+     },
+     {
+      "t": "@ai1.0+0.5",
+      "x": 900,
+      "y": 700
+     }
+    ],
+    "clicks": [
+     {
+      "t": "@ai1.0+0.5",
+      "x": 900,
+      "y": 700
+     }
+    ],
+    "highlights": [
+     {
+      "t0": "@ai2.0+0.8",
+      "t1": "@ai2.1.e",
+      "box": [
+       320,
+       330,
+       980,
+       560
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "t": 0,
+      "text": "Type · a question"
+     },
+     {
+      "t": "@ai1.0+0.4",
+      "text": "Click · Send"
+     }
+    ]
+   },
+   {
+    "kind": "screen",
+    "end": "@up1.1.e+0.4",
+    "chapter": {
+     "num": "03",
+     "kicker": "Record",
+     "headline": "Update and save",
+     "body": "Next step updated on camera."
+    },
+    "states": [
+     {
+      "t": 0,
+      "img": "captures/c03_record.webp"
+     },
+     {
+      "t": "@up1.0+1.0",
+      "img": "captures/c06_saved.webp"
+     }
+    ],
+    "camera": [
+     {
+      "t": 0,
+      "view": "full"
+     }
+    ],
+    "cursor": [
+     {
+      "t": 0,
+      "x": 300,
+      "y": 400
+     },
+     {
+      "t": "@up1.0+0.7",
+      "x": 120,
+      "y": 78
+     }
+    ],
+    "clicks": [
+     {
+      "t": "@up1.0+0.7",
+      "x": 120,
+      "y": 78
+     }
+    ],
+    "labels": [
+     {
+      "t": 0,
+      "text": "Type · Next step"
+     },
+     {
+      "t": "@up1.0+0.6",
+      "text": "Click · Save"
+     }
+    ]
+   },
+   {
+    "kind": "end",
+    "end": "@close.0.e+2.5",
+    "a": "CONTOSO CRM",
+    "b": "The whole morning, in one place",
+    "c": "Recorded in a demo environment with fictional data"
+   }
+  ]
+ },
+ "masks.json": {
+  "_help": "Privacy masks in SOURCE pixels (1024x768 capture). '_all' applies to every capture; a file name key applies to that capture only. kind: avatar (neutral person glyph), blur (radius), fill (solid; color optional). Mask avatars, sign-in names, emails, URLs, tenant/org names, diagnostics/session ids and internal notes. Check every capture's master in film.py --sheet.",
+  "_all": [
+   {
+    "kind": "avatar",
+    "box": [
+     983,
+     8,
+     1016,
+     41
+    ]
+   }
+  ],
+  "c03_record.webp": [
+   {
+    "kind": "blur",
+    "box": [
+     100,
+     392,
+     212,
+     414
+    ],
+    "radius": 5
+   },
+   {
+    "kind": "fill",
+    "box": [
+     700,
+     10,
+     960,
+     38
+    ]
+   }
+  ]
+ },
+ "theme.json": {
+  "_help": "Optional look. Colours are RGB lists. card_background: a slide image from the user's deck (PNG/JPG under P/theme/) used behind title, chapter and end cards; card_dim 0-0.6 darkens it for white text. background_image replaces the stage behind the framed app window. Remove keys you don't need.",
+  "accent": [
+   52,
+   132,
+   255
+  ],
+  "amber": [
+   255,
+   168,
+   28
+  ],
+  "kick": [
+   110,
+   186,
+   255
+  ],
+  "bg_top": [
+   8,
+   16,
+   38
+  ],
+  "bg_bot": [
+   12,
+   28,
+   64
+  ]
+ }
+}
