@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{--bg:#0d1526;--panel:#16213a;--ink:#f3f6fc;--muted:#a9b6d3;--accent:#3484ff;--amber:#ffa81c;--rule:#2a3858}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:18px clamp(14px,3vw,48px)}
+.label{color:var(--amber);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(2rem,5vw,4.2rem);line-height:1.05;margin:10px 0 12px;letter-spacing:-.03em}
+h2{font-size:clamp(1.3rem,2.4vw,2rem);margin:4px 0}
+.lead{color:var(--muted);font-size:1.15rem;max-width:900px}
+ol.toc{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:26px 0}
+ol.toc li{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px}
+ol.toc span{color:var(--amber);font-weight:700;font-size:.85rem}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;min-height:38px;padding:5px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--amber);background:#2a2516}
+button:disabled{opacity:.4;cursor:default}.primary{background:var(--accent);border-color:var(--accent);font-weight:700}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.stage{background:#000;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.screen{position:relative;display:flex;justify-content:center;background:#000}
+video{display:block;width:100%;height:min(66vh,calc((100vw - 96px)*.5625));object-fit:contain}
+#sub{position:absolute;left:5%;right:5%;bottom:4%;text-align:center;pointer-events:none;white-space:pre-line;font-size:clamp(.9rem,1.6vw,1.6rem);line-height:1.35}
+#sub span{background:rgba(6,12,30,.92);padding:.1em .45em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.playbar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0b1220}
+#seek{flex:1;accent-color:var(--accent)}#time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}
+.notes{margin-top:12px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.notes dt{color:var(--amber);font-weight:700}.notes dd{margin:0 0 8px}
+.help{color:var(--muted);font-size:.85rem;margin-top:12px}
+.stage:fullscreen,.stage.expanded{display:flex;flex-direction:column;border:0;border-radius:0;width:100%;height:100%}
+.stage.expanded{position:fixed;inset:0;z-index:10}
+.stage:is(:fullscreen,.expanded) .screen{flex:1;min-height:0}
+.stage:is(:fullscreen,.expanded) video{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><main>
+<section id="cover">
+ <p class="label">{{LABEL}}</p><h1 id="coverTitle" tabindex="-1">{{TITLE}}</h1><p class="lead">{{SUBTITLE}}</p>
+ <ol class="toc" id="toc"></ol>
+ <button class="primary" id="start">Start presentation</button>
+ <p class="help">Right/Left arrows: next/previous scene · Space: play/pause · F: full-screen video · Esc: exit full screen · CC: captions · Notes: presenter cues. Clips are silent; each stops at its end.</p>
+</section>
+<section id="player" hidden>
+ <div class="bar"><span class="label" id="count"></span><h2 id="head" tabindex="-1"></h2></div>
+ <div class="stage" id="stage"><div class="screen"><video id="v" playsinline muted preload="auto"></video><div id="sub" aria-live="off"></div></div>
+  <div class="playbar"><button id="play" aria-label="Play or pause">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="time">0:00</span></div></div>
+ <div class="bar"><button id="home">Cover</button><button id="prev">Previous</button><button id="next" class="primary">Next</button>
+  <button id="cc" aria-pressed="true">CC</button><button id="nt" aria-pressed="false">Notes</button><button id="fs">Full-screen video (F)</button><span id="status" class="help"></span></div>
+ <div class="notes" id="notes" hidden><dl><dt>App</dt><dd id="napp"></dd><dt>Say</dt><dd id="nsay"></dd><dt>Point at</dt><dd id="nlook"></dd></dl></div>
+</section>
+</main>
+<script>
+'use strict';
+const chapters=/*{{CHAPTERS}}*/[];
+const $=id=>document.getElementById(id),v=$('v'),stage=$('stage');let page=0,cc=true;
+const toc=$('toc');chapters.forEach((c,i)=>{const li=document.createElement('li');li.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><div></div>';li.querySelector('div').textContent=c.title;toc.appendChild(li)});
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const large=()=>document.fullscreenElement===stage||stage.classList.contains('expanded');
+function show(n){page=Math.max(0,Math.min(chapters.length,n));const cov=page===0;$('cover').hidden=!cov;$('player').hidden=cov;
+ if(cov){v.pause();if(large())exitLarge();$('coverTitle').focus();return}
+ const c=chapters[page-1];$('count').textContent='Scene '+page+' of '+chapters.length+(c.app?' · '+c.app:'');$('head').textContent=c.title;
+ $('napp').textContent=c.app||'—';$('nsay').textContent=c.say||'—';$('nlook').textContent=c.look||'—';
+ $('prev').disabled=false;$('next').disabled=page===chapters.length;v.poster=c.poster;v.src=c.clip;v.currentTime=0;
+ const p=v.play();if(p)p.catch(()=>{$('status').textContent='Press Play to start the clip.'});if(!large())$('head').focus()}
+function tick(){const d=v.duration||0;$('seek').value=d?Math.round(v.currentTime/d*1000):0;$('time').textContent=fmt(v.currentTime)+' / '+fmt(d);
+ const c=chapters[page-1];let t='';if(cc&&c)for(const q of c.cc)if(v.currentTime>=q[0]&&v.currentTime<q[1]){t=q[2];break}
+ $('sub').innerHTML='';if(t){const s=document.createElement('span');s.textContent=t;$('sub').appendChild(s)}$('play').textContent=v.paused?'Play':'Pause'}
+v.addEventListener('timeupdate',tick);v.addEventListener('play',tick);v.addEventListener('pause',tick);
+v.addEventListener('ended',()=>{$('status').textContent=page<chapters.length?'Scene finished. Next when ready.':'End of presentation.';tick()});
+v.addEventListener('error',()=>{$('status').textContent='Clip could not load. Keep media/ next to index.html.'});
+$('seek').addEventListener('input',e=>{if(v.duration)v.currentTime=e.target.value/1000*v.duration});
+function toggle(){v.paused?v.play():v.pause()}
+async function enterLarge(){try{await stage.requestFullscreen()}catch(e){stage.classList.add('expanded')}}
+function exitLarge(){if(document.fullscreenElement)document.exitFullscreen();stage.classList.remove('expanded')}
+$('start').onclick=()=>show(1);$('next').onclick=()=>show(page+1);$('prev').onclick=()=>show(page-1);$('home').onclick=()=>show(0);
+$('play').onclick=toggle;$('fs').onclick=()=>large()?exitLarge():enterLarge();
+$('cc').onclick=()=>{cc=!cc;$('cc').setAttribute('aria-pressed',cc);tick()};
+$('nt').onclick=()=>{const h=!$('notes').hidden;$('notes').hidden=h;$('nt').setAttribute('aria-pressed',!h)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!=='Escape')return;const k=e.key;
+ if(k==='ArrowRight'){if(page<chapters.length)show(page+1);e.preventDefault()}
+ else if(k==='ArrowLeft'){if(page>0)show(page-1);e.preventDefault()}
+ else if(k==='Home'){show(0);e.preventDefault()}else if(k==='End'){show(chapters.length);e.preventDefault()}
+ else if((k==='f'||k==='F')&&page>0){large()?exitLarge():enterLarge();e.preventDefault()}
+ else if(k==='Escape'&&stage.classList.contains('expanded')){exitLarge()}
+ else if(k===' '&&page>0&&e.target.tagName!=='BUTTON'){toggle();e.preventDefault()}});
+window.__player={get page(){return page},large,v,chapters};
+</script></body></html>
