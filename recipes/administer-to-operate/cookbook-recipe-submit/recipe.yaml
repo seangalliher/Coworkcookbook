@@ -1,0 +1,33 @@
+id: cookbook-recipe-submit
+title: Submit a Recipe to the Cowork Cookbook
+summary: >-
+  A Copilot Cowork skill that turns your prompt, task or custom skill into a Cowork Cookbook recipe, checks it against the cookbook's rules, removes private details, and files it as a Recipe request issue from your own browser.
+business_value: >-
+  Makes contributing a recipe a single Cowork request instead of a manual packaging job. Contributors get a schema-valid, privacy-checked submission, and maintainers get consistent, reviewable requests with the full recipe attached.
+plugin: none
+process_tags:
+  - administer-to-operate/administer-system-features/configure-and-manage-copilot-capabilities
+recipe_type: prompt+skill
+difficulty: beginner
+mutates_data: false
+generated_by: copilot
+reviewed_by: seangalliher
+status: draft
+deprecated: false
+license: CC-BY-4.0
+uses_skills:
+  ootb: []
+  plugin: []
+  custom:
+    - cookbook-recipe-submit
+prerequisites:
+  - Copilot Cowork access, with the local browser connected to Cowork
+  - A GitHub account, signed in within that browser (Cowork hands the tab to you for any sign-in)
+  - Install the cookbook-recipe-submit skill - drop the skill folder at Documents/Cowork/skills/cookbook-recipe-submit/ in your OneDrive, or publish it as a Cowork plugin and turn it on under + > Customize
+  - "No Dynamics 365 plugin is required. The skill does not read or change any business system; it publishes one public GitHub issue after you approve it"
+youtube: []
+authors:
+  - github: seangalliher
+    name: Sean Galliher
+created: "2026-12-19"
+version: "1.0.0"
