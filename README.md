@@ -43,11 +43,11 @@ schemas/                  # JSON Schemas (recipe, taxonomy, skills)
 
 ## Contributing
 
-In v1, recipes are admin-curated. The PR flow exists for maintainers; community PRs are tracked as a v2 feature (see the web app repo).
+**Anyone can add a recipe or skill, no GitHub account needed:** use the form at [coworkcookbook.com/submit](https://coworkcookbook.com/submit). It checks your submission and opens a draft pull request here for a maintainer to review.
 
 If you spot a broken or incorrect recipe, please file an issue using the templates in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/).
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for every way to contribute and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 

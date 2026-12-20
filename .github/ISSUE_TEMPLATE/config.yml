@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Share a recipe or skill (no GitHub account needed)
+    url: https://coworkcookbook.com/submit
+    about: Use the form on the Cowork Cookbook site. It checks your submission and opens a draft pull request for a maintainer to review.
   - name: Security vulnerability
     url: https://github.com/seangalliher/Coworkcookbook/security/advisories/new
     about: Report a security issue privately (do NOT use public issues).

@@ -2,18 +2,32 @@
 
 Thanks for your interest in the Cowork Cookbook!
 
-## How recipes ship today (v1)
+## Ways to contribute
 
-Recipes in v1 are **admin-curated**. Maintainers author recipes via the web app's admin UI, which opens a PR against this repo. Reviews and merges happen here on GitHub so the audit trail lives with the content.
+### Share a recipe on the website (easiest, no GitHub account)
 
-Community PRs from external contributors are a planned **v2** feature (tracked in the [web app repo issues](https://github.com/seangalliher/CoworkCookBookWebApp/issues?q=label%3Atype%3Adeferred-v2)). We accept issues filed via the templates today.
+Go to [coworkcookbook.com/submit](https://coworkcookbook.com/submit). Write your recipe in the form (prompt, a few details, optional screenshots and one skill ZIP), or upload a complete recipe ZIP such as the one the Cowork **Submit a recipe** skill builds. "Check my recipe" shows what will be created without sending anything.
 
-## Reporting issues
+When you submit, a bot opens a **draft pull request** here, labelled `community` (plus `has-skill` or `mutates-data` where they apply). The site:
+
+- always saves the recipe as `status: draft` and writes only under `recipes/<area>/<id>/`,
+- blocks submissions that contain secrets, and flags personal data and risky skill code for the reviewer,
+- strips hidden metadata from screenshots, and accepts only text and image files in a skill.
+
+A maintainer reads it (every script, for a skill), then merges it as a draft or runs it against a tenant first and marks it `verified`. Nothing is published until it is merged. A pull request stays visible on GitHub even if it is closed unmerged, so keep private data out.
+
+### Ask for a recipe, or file a fix
 
 Use the templates in `.github/ISSUE_TEMPLATE/`:
 - **Recipe request** — propose a new recipe
 - **Recipe broken** — flag a recipe that no longer works
 - **Taxonomy update** — propose a change to the business-process tree
+
+### Open a pull request yourself
+
+Fork the repo, add a folder under `recipes/<process-area>/<recipe-slug>/` (see below) and open a PR. CI runs the same checks the website applies.
+
+## Reporting security issues
 
 For security disclosures, see [`SECURITY.md`](SECURITY.md). Do **not** file security issues publicly.
 

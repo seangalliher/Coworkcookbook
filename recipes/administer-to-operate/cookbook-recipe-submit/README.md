@@ -14,7 +14,7 @@ Makes contributing a recipe a single Cowork request instead of a manual packagin
 4. **Shows you a preview.** You see the exact issue title, every field and the files to attach, and nothing is published until you approve.
 5. **Files the issue.** In your signed-in browser it fills the five-field Recipe request form, hands you the tab to drag in the recipe ZIP (the browser can't upload files on its own), and creates the issue after your approval. It reports the issue link.
 
-If the browser isn't available, it gives you the recipe ZIP and ready-to-paste issue text instead. It never opens pull requests and never files security problems publicly.
+If the browser isn't available, it gives you the recipe ZIP and ready-to-paste issue text instead. If you have no GitHub account, you can upload the same ZIP at [coworkcookbook.com/submit](https://coworkcookbook.com/submit); the site re-checks it and a bot opens a draft pull request for the maintainer. The skill itself never opens pull requests and never files security problems publicly.
 
 ## Prerequisites
 
