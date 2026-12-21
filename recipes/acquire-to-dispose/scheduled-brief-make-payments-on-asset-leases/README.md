@@ -20,6 +20,12 @@ A subject line, a concise exception summary and one next step per unresolved ite
 
 This produces text for review. Sending and scheduling are separate decisions.
 
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** L208 due Dec 19 for $550 without invoice. L209 payment in progress.
+
 ## Version history
 
 [Version 1.0.0](https://github.com/seangalliher/Coworkcookbook/tree/5ccfe0d426c18c1509067f6fdc3f82966ec0e05b/recipes/acquire-to-dispose/scheduled-brief-make-payments-on-asset-leases) was verified on 2026-06-01. Its evidence applies only to that version.

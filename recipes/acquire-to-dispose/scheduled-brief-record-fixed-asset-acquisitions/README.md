@@ -16,9 +16,17 @@ Asset tag, receipt ID, invoice, acquisition voucher.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+Treat a missing voucher as a gap in the evidence. Ask the owner to check for an existing posting by asset, receipt and invoice before considering any new entry. Do not assume the acquisition is unposted.
+
 **Synthetic example.** A3 received on R3 against I3 has no voucher. A4 on R4 against I4 has voucher V4. Look for this reference or amount in the draft: A3.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** A3 lacked a voucher. Cowork requested a check for an existing posting against R3 and I3 before any new entry. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 

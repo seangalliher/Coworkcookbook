@@ -20,6 +20,12 @@ A subject line, a concise exception summary and one next step per unresolved ite
 
 This produces text for review. Sending and scheduling are separate decisions.
 
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** Operations $150 over ceiling. Sales $50 under. Prior-year actuals requested.
+
 ## Version history
 
 [Version 1.0.0](https://github.com/seangalliher/Coworkcookbook/tree/5ccfe0d426c18c1509067f6fdc3f82966ec0e05b/recipes/record-to-report/scheduled-brief-plan-budgets) was verified on 2026-05-25. Its evidence applies only to that version.

@@ -16,9 +16,17 @@ Asset, last use, carrying value, open work order.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+For an open job, pause the retirement recommendation and ask the work order owner to review the job and confirm its status. Never recommend closing or cancelling a job to clear a blocker. Flag missing years instead of inferring dates.
+
 **Synthetic example.** A10 last used Jan 1, $50 carrying value, open job J10. A11 last used Jan 1, zero value, no job. Look for this reference or amount in the draft: J10.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** Cowork paused the retirement recommendation for A10 and requested owner review of J10 and confirmation of the missing years. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 

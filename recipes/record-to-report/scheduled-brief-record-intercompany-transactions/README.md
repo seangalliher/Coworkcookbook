@@ -1,6 +1,6 @@
 # Record intercompany transactions · Email brief
 
-Draft a private email after intercompany import. Match reciprocal entries by entity, currency and reference. Escalate one-sided differences.
+Draft a private email after intercompany import. Match reciprocal entries by entity, currency and reference. Identify missing entries and amount mismatches.
 
 ## Inputs
 
@@ -16,9 +16,17 @@ Originating entity, counterparty, reference, reciprocal amount, currency.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+Distinguish a missing reciprocal entry from an amount mismatch when both sides posted. Quantify the difference and recommend review by both owners. Describe escalation only as a proposed next step. Never imply you initiated it.
+
 **Synthetic example.** Entity A recorded reference IC178 for USD 800 against B. B recorded USD 600 for the same reference. No other entries. Look for this reference or amount in the draft: 200.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** IC178 had a USD 200 mismatch between two posted entries. Cowork proposed joint review and conditional escalation without claiming it had acted. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 

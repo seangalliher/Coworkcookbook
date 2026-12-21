@@ -77,6 +77,11 @@ def main() -> int:
         if isinstance(data, dict):
             slug = ry.parent.name
             entries[ry.parent.relative_to(RECIPES).as_posix()] = data
+            if data.get("verification_scope") == "synthetic":
+                doc = ry.with_name("README.md")
+                evidence = doc.read_text(encoding="utf-8") if doc.is_file() else ""
+                if not all(part in evidence for part in ("Synthetic example", "## Verification", "Observed result")):
+                    errors.append(f"{rel}: document the synthetic example and observed result in README.md")
             if slug.startswith(("configure-", "scheduled-brief-", "bulk-update-")) and not data.get("deprecated"):
                 prompt = ry.with_name("prompt.md")
                 body = " ".join(prompt.read_text(encoding="utf-8").casefold().split()) if prompt.is_file() else ""

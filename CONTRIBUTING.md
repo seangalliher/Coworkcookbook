@@ -31,6 +31,10 @@ Fork the repo, add a folder under `recipes/<process-area>/<recipe-slug>/` (see b
 
 For security disclosures, see [`SECURITY.md`](SECURITY.md). Do **not** file security issues publicly.
 
+## Synthetic verification
+
+A person or an agent may verify a read-only prompt by running its current version in Copilot Cowork with fictional inputs. Record the example, expected finding, test date, execution method and observed result in the README. Set `verification_scope` to `synthetic` and include the Cowork service and date in the build field. This verifies only the supplied-input path. Keep connected data, writes, sending and scheduling out of these tests. Never publish private task links or tenant data.
+
 ## Before adding a prompt
 
 - Search the process first. If the same inputs support the same decision and output, improve the existing recipe. A new tool or title alone does not justify a separate entry.

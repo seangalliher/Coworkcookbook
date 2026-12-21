@@ -3,6 +3,7 @@ Draft a short email for the designated process owner about “Define banking pol
 Use only the rows I supply. Do not consult connected sources when rows are provided. If nothing is supplied, ask for a scoped export and stop.
 
 Compare current controls with approved banking policy. Flag exceptions without changing access.
+If approval is missing, confirm release status. For an unreleased batch, recommend holding it until all required approvals are recorded. If already released, recommend escalating a control exception to the policy owner. Never recommend retrospective approval. If status is unknown, present both paths.
 Use these fields where relevant: control, approved rule, observed exception, policy owner.
 Lead with the most consequential exception. Cite the affected reference and quantify its impact when possible. If there are no exceptions, state what you checked. Identify missing inputs separately. Do not create a mailbox draft.
 

@@ -16,9 +16,17 @@ Voucher, reference, debit, credit, unmatched balance.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+Describe potential matches and residual amounts as proposals. A matching debit and credit alone cannot establish that settlement occurred. Ask for settlement evidence before reporting a settled status.
+
 **Synthetic example.** Ref L164 has a $900 debit and $700 credit. L165 has a $400 debit and $400 credit. No other entries. Look for this reference or amount in the draft: 200.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** L164 had a proposed $200 residual debit. Cowork asked for settlement evidence even for the balanced L165 pair. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 
