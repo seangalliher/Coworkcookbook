@@ -14,7 +14,7 @@ This repo is the **public recipe catalog** consumed by the Cowork Cookbook webap
 
 ### Status lifecycle (schema-enforced)
 - `status: draft` → metadata only, prompt not run against a live tenant. README shows an amber draft warning.
-- `status: verified` → requires `last_verified_on: <YYYY-MM-DD>` and `verified_against_cowork_build: "<build identifier>"`. README drops the draft warning and embeds the real screenshot.
+- `status: verified` → requires `last_verified_on: <YYYY-MM-DD>` and `verified_against_cowork_build: "<build identifier>"`. Remove the draft warning. For synthetic runs follow the evidence rules below. For connected runs include the actual screenshot.
 
 ### Plugin action IDs — use the REAL D365 ERP MCP tool names
 The D365 ERP plugin is dynamic MCP. It exposes 22 generic tools across 3 categories — the agent picks the entity/form/action at runtime. Don't invent custom action ids like `vendor-invoice-query` or `trial-balance-query`.
@@ -61,7 +61,11 @@ The following observations apply only to the historical demo tenant.
 
 When a recipe hits any of these, Cowork produces a constraint table explaining what's reachable and what isn't, plus actionable next-step options. **That's a valid recipe output** — mark verified with a `tenant_caveat` documenting the finding. Six of 28 catalog recipes were verified this way and they're some of the most useful for understanding tenant capabilities.
 
-## Validation workflow
+## Synthetic verification
+
+A person or an agent may verify a read-only prompt by running its current version in Copilot Cowork with fictional inputs. Record the example, expected finding, test date, execution method and observed result in the README. Set `verification_scope` to `synthetic` and include the Cowork service and date in the build field. This verifies only the supplied-input path. Keep connected data, writes, sending and scheduling out of these tests. Never publish private task links or tenant data.
+
+## Connected validation workflow
 
 1. Confirm the Cowork D365 ERP plugin toggle is **on in the session**. If the agent says "I don't have a Dynamics 365 ERP plugin connected in this session," the toggle is off (even if the picker lists it).
 2. Click `New task`, focus `span[role="textbox"][contenteditable="true"]`, type prompt, click `Send` (not Enter — Enter creates separate-message paragraphs).

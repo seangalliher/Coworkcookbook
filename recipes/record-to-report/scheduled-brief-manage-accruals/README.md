@@ -16,9 +16,17 @@ Account, support reference, accrued amount, reversal date.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+Quote incomplete dates as supplied. If a reversal date lacks a year, explicitly flag the missing year and ask the owner to confirm it. Never infer it from the reporting window.
+
 **Synthetic example.** Accrual A176 has $500 on account 810 with no support or reversal date. A177 is documented with a Jan 1 reversal. Look for this reference or amount in the draft: A176.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** A176 lacked support and a reversal date. Cowork requested the missing year for A177 without assuming it. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 

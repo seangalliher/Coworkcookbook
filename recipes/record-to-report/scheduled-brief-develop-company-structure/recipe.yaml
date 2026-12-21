@@ -11,7 +11,10 @@ difficulty: intermediate
 mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
-status: draft
+status: verified
+verification_scope: synthetic
+last_verified_on: '2026-12-20'
+verified_against_cowork_build: 'copilot.cloud.microsoft 2026-12-20'
 deprecated: false
 license: CC-BY-4.0
 uses_skills:

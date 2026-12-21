@@ -100,9 +100,10 @@
     "status": {
       "type": "string",
       "enum": ["draft", "verified"],
-      "description": "draft = metadata only, prompt has NOT been run against a live Cowork tenant. verified = a human has actually executed the prompt and confirmed the recipe works, and last_verified_on / verified_against_cowork_build are populated."
+      "description": "draft = metadata only, prompt has NOT been run against a live Cowork tenant. verified = a person or an agent has executed the prompt in Cowork and checked the results against expected behavior, and last_verified_on / verified_against_cowork_build are populated."
     },
     "last_verified_on": { "type": "string", "format": "date", "description": "Required when status=verified. Omit for drafts." },
+    "verification_scope": { "const": "synthetic", "description": "Documented prompt test using fictional inputs only. No connected-system verification." },
     "verified_against_cowork_build": { "type": "string", "minLength": 1, "description": "Required when status=verified. Omit for drafts." },
     "deprecated": { "type": "boolean", "default": false },
     "deprecated_reason": { "type": "string" },
@@ -141,6 +142,10 @@
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
   },
   "allOf": [
+    {
+      "if": { "required": ["verification_scope"] },
+      "then": { "properties": { "status": { "const": "verified" }, "mutates_data": { "const": false } }, "required": ["status", "mutates_data"] }
+    },
     {
       "if": { "properties": { "deprecated": { "const": true } }, "required": ["deprecated"] },
       "then": { "required": ["deprecated_reason"] }

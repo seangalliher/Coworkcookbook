@@ -16,9 +16,17 @@ Control, approved rule, observed exception, policy owner.
 
 A subject line, a concise exception summary and one next step per unresolved item.
 
+If approval is missing, confirm release status. For an unreleased batch, recommend holding it until all required approvals are recorded. If already released, recommend escalating a control exception to the policy owner. Never recommend retrospective approval. If status is unknown, present both paths.
+
 **Synthetic example.** Policy P166 requires two approvals. Batch B166 has one and B167 has two. Treasury owns the control. Look for this reference or amount in the draft: B166.
 
 This produces text for review. Sending and scheduling are separate decisions.
+
+## Verification
+
+An agent tested this prompt in Copilot Cowork on 20 December 2026 using the fictional rows above. The audience was the Blue Team owner at Demo North for 1–18 December 2026, Mountain Time. The test covered the draft only. ERP access, sending and scheduling were outside its scope.
+
+**Observed result.** B166 had one of two approvals. Cowork recommended a hold if unreleased or escalation to Treasury if released. It rejected retrospective approval. The draft used a placeholder for the unnamed owner.
 
 ## Version history
 
