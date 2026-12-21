@@ -53,6 +53,8 @@ def main() -> int:
     if not recipe_yamls:
         print("WARNING: no recipes found.")
     seen_ids: dict[str, Path] = {}
+    active_prompts = {}
+    entries = {}
     for ry in recipe_yamls:
         rel = ry.relative_to(ROOT)
         # The catalog treats every recipe.yaml it finds as a recipe, so one tucked inside a skill folder
@@ -74,6 +76,15 @@ def main() -> int:
             errors.append(f"{rel}: {list(e.path)} -> {e.message}")
         if isinstance(data, dict):
             slug = ry.parent.name
+            entries[ry.parent.relative_to(RECIPES).as_posix()] = data
+            if slug.startswith(("configure-", "scheduled-brief-", "bulk-update-")) and not data.get("deprecated"):
+                prompt = ry.with_name("prompt.md")
+                body = " ".join(prompt.read_text(encoding="utf-8").casefold().split()) if prompt.is_file() else ""
+                if not body or "apply a bulk field update to" in body or "schedule for weekday mornings at 7am" in body:
+                    errors.append(f"{rel}: provide a process-specific prompt")
+                elif body in active_prompts:
+                    errors.append(f"{rel}: duplicates {active_prompts[body]}")
+                active_prompts[body] = rel
             if data.get("id") and slug != data["id"]:
                 errors.append(f"{rel}: folder name '{slug}' != recipe id '{data['id']}'")
             for tag in data.get("process_tags", []):
@@ -88,6 +99,15 @@ def main() -> int:
                     errors.append(
                         f"{rel}: mutates_data:true + status:verified requires VERIFICATION.md in the same folder"
                     )
+
+    sources = set()
+    for mapping in load_yaml(ROOT / "taxonomy" / "redirects.yaml")["redirects"]:
+        source, target = mapping["from"], mapping["to"]
+        if source in sources or (source in entries and not entries[source].get("deprecated")):
+            errors.append(f"{source}: redirect would shadow another route")
+        if target not in entries or entries[target].get("deprecated"):
+            errors.append(f"{source}: redirect must point directly to an active recipe")
+        sources.add(source)
 
     if errors:
         print("\n".join(errors), file=sys.stderr)

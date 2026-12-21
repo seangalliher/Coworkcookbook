@@ -1,39 +1,29 @@
 id: scheduled-brief-plan-budgets
-title: Plan budgets Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing plan budgets for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where plan budgets stands.
-plugin: dynamics-365-erp
+title: Plan budgets · Email brief
+summary: Draft a private email before budget review. Compare budget proposals by department against ceilings and prior-year actuals.
+business_value: Use this brief to decide what needs attention before budget review. Compare budget proposals by department against ceilings and prior-year actuals.
+plugin: none
 process_tags:
-  - record-to-report/manage-budgets/plan-budgets
+- record-to-report/manage-budgets/plan-budgets
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
-status: verified
-last_verified_on: "2026-05-25"
-verified_against_cowork_build: "m365.cloud.microsoft 2026-05-25"
+status: draft
 deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with department, spending ceiling, requested amount, funding gap.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

@@ -1,16 +1,13 @@
 id: scheduled-brief-capture-details-about-a-case
-title: Capture details about a case Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing capture details about a case for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where capture details about a case stands.
-plugin: dynamics-365-erp
+title: Capture details about a case · Email brief
+summary: Draft a private email at triage. List cases missing product, issue summary or reproduction steps. Mask customer details.
+business_value: Use this brief to decide what needs attention at triage. List cases missing product, issue summary or reproduction steps.
+plugin: none
 process_tags:
-  - case-to-resolution/intake-cases/capture-details-about-a-case
+- case-to-resolution/intake-cases/capture-details-about-a-case
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with case reference, missing product, reproduction step, severity.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

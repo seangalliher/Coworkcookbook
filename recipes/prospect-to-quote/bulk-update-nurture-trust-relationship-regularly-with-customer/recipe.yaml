@@ -1,36 +1,30 @@
 id: bulk-update-nurture-trust-relationship-regularly-with-customer
-title: Nurture trust relationship regularly with customer Bulk Field Update
-summary: >-
-  Applies a bulk field update across nurture trust relationship regularly with customer records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when nurture trust relationship regularly with customer records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
-plugin: dynamics-365-erp
+title: Plan customer follow-ups · Previous link
+summary: Draft a customer follow-up plan from authorized account notes and next milestones.
+business_value: Use this review to prepare for “Plan customer follow-ups”. Draft a customer follow-up plan from authorized account notes and next milestones.
+plugin: none
 process_tags:
-  - prospect-to-quote/estimate-and-quote-sales/nurture-trust-relationship-regularly-with-customer
+- prospect-to-quote/estimate-and-quote-sales/nurture-trust-relationship-regularly-with-customer
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
-deprecated: false
+deprecated: true
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with account alias, approved interest, next milestone, contact window.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0
+deprecated_reason: Combined with prospect-to-quote/configure-nurture-trust-relationship-regularly-with-customer

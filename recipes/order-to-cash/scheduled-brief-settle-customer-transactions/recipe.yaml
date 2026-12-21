@@ -1,16 +1,14 @@
 id: scheduled-brief-settle-customer-transactions
-title: Settle customer transactions Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing settle customer transactions for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where settle customer transactions stands.
+title: Settle customer transactions · Email brief
+summary: Draft a private email daily. Preview invoice and receipt matches with currency, discounts and disputed balances.
+business_value: Use this brief to decide what needs attention daily. Preview invoice and receipt matches with currency, discounts and disputed balances.
 plugin: dynamics-365-erp
 process_tags:
-  - order-to-cash/manage-accounts-receivable/settle-customer-transactions
+- order-to-cash/manage-accounts-receivable/settle-customer-transactions
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
+  - Communications
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with receipt, invoice, unpaid amount, disputed amount, match status.
+- A named audience, reporting window and time zone.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

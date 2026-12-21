@@ -1,16 +1,13 @@
 id: configure-design-formulas
-title: Design formulas Configuration Bulk Setup
-summary: >-
-  Applies a bulk configuration change to design formulas from an input Excel file, with validation and rollback support.
-business_value: >-
-  Eliminates the click-by-click burden of bulk configuration changes for design formulas, cutting setup time from days to minutes while preserving auditability.
-plugin: dynamics-365-erp
+title: Design formulas · Review checklist
+summary: Compare proposed formula revisions with active versions and effective dates. Route for technical review.
+business_value: Use this review to prepare for “Design formulas”. Compare proposed formula revisions with active versions and effective dates.
+plugin: none
 process_tags:
-  - design-to-retire/introduce-products/design-formulas
+- design-to-retire/introduce-products/design-formulas
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,25 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
-    - plugin: dynamics-365-erp
-      action: form_open_menu_item
-    - plugin: dynamics-365-erp
-      action: form_set_control_values
-    - plugin: dynamics-365-erp
-      action: form_save_form
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with formula, revision, effective window, overlap, reviewer.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

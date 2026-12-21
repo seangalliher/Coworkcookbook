@@ -25,14 +25,15 @@ The D365 ERP plugin is dynamic MCP. It exposes 22 generic tools across 3 categor
 
 Default for read-only analytics: `[("dynamics-365-erp", "data_find_entity_type"), ("dynamics-365-erp", "data_find_entities_sql")]`. ~80% of recipes use exactly this pair.
 
-### Prompt template
-Lead with `"Using the Dynamics 365 ERP plugin against legal entity USMF, ..."`. Explicit legal-entity scope is the single biggest reliability lever. Then:
+### Design the prompt around a decision
 
-1. State the entities/data window/threshold explicitly
-2. Specify the output artifact (workbook name, HTML name, doc name)
-3. Add the `"do not modify any data"` guardrail for read recipes
-4. End with the honest-degrade escape: `"If the tenant has no <X>, honestly report that and stop."`
-5. For date-relative prompts: append `"(Tenant note: USMF demo data is mostly FY2017 — use <YYYY-MM> if the most-recent window returns empty.)"` — Cowork honors the parenthetical hint.
+- Search the process first. If the same inputs support the same decision and output, improve the existing recipe. A new tool or title alone does not justify a separate entry.
+- Name the reader, input fields, decision rule and concrete output. Give a synthetic example and the expected result. For a brief, specify timing, the metric to check, exceptions and what to do next.
+- Use supplied examples in isolation. For connected work confirm the company, reporting window and scope. Separate proposed changes from execution. Require explicit approval for writes, sends or scheduling.
+- Keep old links working. For consolidation, retain a deprecated source with a direct mapping to the active recipe in taxonomy/redirects.yaml.
+- After a substantive rewrite, return to draft until the new prompt has its own verification evidence. Keep previous evidence clearly dated and separate.
+
+The following observations apply only to the historical demo tenant.
 
 ## USMF tenant data map (READ THIS BEFORE WRITING DATE-RELATIVE PROMPTS)
 

@@ -1,13 +1,131 @@
-# Slug redirects. Maps OLD slug -> NEW slug. Both forms continue to resolve;
-# the old form is served with HTTP 301 by the web app's staticwebapp.config.json
-# and the SPA navigates with replace:true.
-#
-# Example:
-#   redirects:
-#     - from: source-to-pay/old-name
-#       to: source-to-pay/new-name
-#       reason: "renamed during 2026-Q3 cleanup"
-#       added: 2026-05-23
-
-version: "0.1.0"
-redirects: []
+# Old and canonical recipe slugs. Preserve these mappings when updating recipes.
+version: 0.1.0
+redirects:
+  - from: acquire-to-dispose/bulk-update-purchase-assets
+    to: acquire-to-dispose/configure-purchase-assets
+  - from: acquire-to-dispose/bulk-update-reconcile-asset-subledger
+    to: acquire-to-dispose/configure-reconcile-asset-subledger
+  - from: acquire-to-dispose/bulk-update-classify-assets
+    to: acquire-to-dispose/configure-classify-assets
+  - from: acquire-to-dispose/bulk-update-depreciate-assets
+    to: acquire-to-dispose/configure-depreciate-assets
+  - from: acquire-to-dispose/bulk-update-perform-corrective-maintenance
+    to: acquire-to-dispose/configure-perform-corrective-maintenance
+  - from: administer-to-operate/bulk-update-configure-and-manage-iot-devices
+    to: administer-to-operate/configure-configure-and-manage-iot-devices
+  - from: administer-to-operate/bulk-update-define-business-continuity-objectives
+    to: administer-to-operate/configure-define-business-continuity-objectives
+  - from: administer-to-operate/bulk-update-create-solution-blueprint
+    to: administer-to-operate/configure-create-solution-blueprint
+  - from: administer-to-operate/bulk-update-define-testing-approach
+    to: administer-to-operate/configure-define-testing-approach
+  - from: administer-to-operate/bulk-update-retry-background-jobs
+    to: administer-to-operate/configure-retry-background-jobs
+  - from: administer-to-operate/bulk-update-allocate-or-assign-software-licenses
+    to: administer-to-operate/configure-allocate-or-assign-software-licenses
+  - from: administer-to-operate/bulk-update-reclaim-database-storage
+    to: administer-to-operate/configure-reclaim-database-storage
+  - from: administer-to-operate/bulk-update-manage-support-incidents
+    to: administer-to-operate/configure-manage-support-incidents
+  - from: administer-to-operate/bulk-update-develop-training-materials
+    to: administer-to-operate/configure-develop-training-materials
+  - from: administer-to-operate/bulk-update-assess-software-releases
+    to: administer-to-operate/configure-assess-software-releases
+  - from: case-to-resolution/bulk-update-create-a-case-manually
+    to: case-to-resolution/configure-create-a-case-manually
+  - from: concept-to-market/bulk-update-develop-regulatory-compliance-strategy
+    to: concept-to-market/configure-develop-regulatory-compliance-strategy
+  - from: concept-to-market/bulk-update-oversee-active-campaigns
+    to: concept-to-market/configure-oversee-active-campaigns
+  - from: design-to-retire/bulk-update-analyze-product-quality-data
+    to: design-to-retire/configure-analyze-product-quality-data
+  - from: design-to-retire/bulk-update-define-product-categories
+    to: design-to-retire/configure-define-product-categories
+  - from: design-to-retire/bulk-update-design-formulas
+    to: design-to-retire/configure-design-formulas
+  - from: forecast-to-plan/bulk-update-plan-physical-capacity
+    to: forecast-to-plan/configure-plan-physical-capacity
+  - from: forecast-to-plan/bulk-update-develop-marketing-strategy
+    to: forecast-to-plan/configure-develop-marketing-strategy
+  - from: forecast-to-plan/bulk-update-plan-projects
+    to: forecast-to-plan/configure-plan-projects
+  - from: hire-to-retire/bulk-update-promote-employees
+    to: hire-to-retire/configure-promote-employees
+  - from: hire-to-retire/bulk-update-identify-workplace-hazards
+    to: hire-to-retire/configure-identify-workplace-hazards
+  - from: inventory-to-deliver/bulk-update-measure-warehouse-performance
+    to: inventory-to-deliver/configure-measure-warehouse-performance
+  - from: inventory-to-deliver/bulk-update-process-inventory-movements
+    to: inventory-to-deliver/configure-process-inventory-movements
+  - from: inventory-to-deliver/bulk-update-plan-loads
+    to: inventory-to-deliver/configure-plan-loads
+  - from: inventory-to-deliver/bulk-update-define-warehouse-processes
+    to: inventory-to-deliver/configure-define-warehouse-processes
+  - from: inventory-to-deliver/bulk-update-receive-goods
+    to: inventory-to-deliver/configure-receive-goods
+  - from: order-to-cash/bulk-update-analyze-revenue
+    to: order-to-cash/configure-analyze-revenue
+  - from: order-to-cash/bulk-update-develop-sales-catalogs
+    to: order-to-cash/configure-develop-sales-catalogs
+  - from: order-to-cash/bulk-update-recognize-revenue
+    to: order-to-cash/configure-recognize-revenue
+  - from: plan-to-produce/bulk-update-map-value-streams
+    to: plan-to-produce/configure-map-value-streams
+  - from: plan-to-produce/bulk-update-consume-materials
+    to: plan-to-produce/configure-consume-materials
+  - from: project-to-profit/bulk-update-subcontract-project-components
+    to: project-to-profit/configure-subcontract-project-components
+  - from: prospect-to-quote/bulk-update-define-sales-channels
+    to: prospect-to-quote/configure-define-sales-channels
+  - from: prospect-to-quote/bulk-update-manage-loyalty-programs
+    to: prospect-to-quote/configure-manage-loyalty-programs
+  - from: record-to-report/bulk-update-define-posting-policies
+    to: record-to-report/configure-define-posting-policies
+  - from: record-to-report/bulk-update-reserve-budgets
+    to: record-to-report/configure-reserve-budgets
+  - from: record-to-report/bulk-update-process-allocations
+    to: record-to-report/configure-process-allocations
+  - from: service-to-deliver/bulk-update-analyze-service-profitability
+    to: service-to-deliver/configure-analyze-service-profitability
+  - from: service-to-deliver/bulk-update-track-fronline-worker-location
+    to: service-to-deliver/configure-track-fronline-worker-location
+  - from: service-to-deliver/bulk-update-receive-service-requests
+    to: service-to-deliver/configure-receive-service-requests
+  - from: service-to-deliver/bulk-update-model-service-capacity
+    to: service-to-deliver/configure-model-service-capacity
+  - from: source-to-pay/bulk-update-analyze-sourcing-market
+    to: source-to-pay/configure-analyze-sourcing-market
+  - from: source-to-pay/bulk-update-discover-suppliers
+    to: source-to-pay/configure-discover-suppliers
+  - from: source-to-pay/bulk-update-analyze-supply-purchase-plan
+    to: source-to-pay/configure-analyze-supply-purchase-plan
+  - from: administer-to-operate/bulk-update-configure-and-maintain-electronically-generated-documents
+    to: administer-to-operate/configure-configure-and-maintain-electronically-generated-documents
+  - from: administer-to-operate/bulk-update-develop-a-disaster-recovery-plan
+    to: administer-to-operate/configure-develop-a-disaster-recovery-plan
+  - from: administer-to-operate/bulk-update-adjust-notifications-and-alerts
+    to: administer-to-operate/configure-adjust-notifications-and-alerts
+  - from: administer-to-operate/bulk-update-enable-and-configure-audit-logs
+    to: administer-to-operate/configure-enable-and-configure-audit-logs
+  - from: administer-to-operate/bulk-update-manage-signatures-and-signing-limits
+    to: administer-to-operate/configure-manage-signatures-and-signing-limits
+  - from: administer-to-operate/bulk-update-conduct-a-compliance-risk-assessment
+    to: administer-to-operate/configure-conduct-a-compliance-risk-assessment
+  - from: case-to-resolution/bulk-update-review-case-loads-and-rebalance-case-loads
+    to: case-to-resolution/configure-review-case-loads-and-rebalance-case-loads
+  - from: case-to-resolution/bulk-update-use-similar-cases-to-find-a-solution
+    to: case-to-resolution/configure-use-similar-cases-to-find-a-solution
+  - from: forecast-to-plan/bulk-update-analyze-and-segment-goods-and-services
+    to: forecast-to-plan/configure-analyze-and-segment-goods-and-services
+  - from: hire-to-retire/bulk-update-reimburse-workers-for-expenses
+    to: hire-to-retire/configure-reimburse-workers-for-expenses
+  - from: inventory-to-deliver/bulk-update-release-goods-for-picking
+    to: inventory-to-deliver/configure-release-goods-for-picking
+  - from: order-to-cash/bulk-update-allocate-inventory-to-sales-orders
+    to: order-to-cash/configure-allocate-inventory-to-sales-orders
+  - from: prospect-to-quote/bulk-update-nurture-trust-relationship-regularly-with-customer
+    to: prospect-to-quote/configure-nurture-trust-relationship-regularly-with-customer
+  - from: record-to-report/bulk-update-monitor-financial-ratios-and-metrics
+    to: record-to-report/configure-monitor-financial-ratios-and-metrics
+  - from: service-to-deliver/bulk-update-define-service-risk-management-strategy
+    to: service-to-deliver/configure-define-service-risk-management-strategy

@@ -1,16 +1,14 @@
 id: scheduled-brief-identify-applicable-regulations-and-compliance-requirements
-title: Identify applicable regulations and compliance requirements Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing identify applicable regulations and compliance requirements for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where identify applicable regulations and compliance requirements stands.
-plugin: dynamics-365-erp
+title: Identify applicable regulations and compliance requirements · Email brief
+summary: Draft a private email on a policy update. Track regulatory updates against a supplied obligations register and flag items for qualified review.
+business_value: Use this brief to decide what needs attention on a policy update. Track regulatory updates against a supplied obligations register and flag items
+  for qualified review.
+plugin: none
 process_tags:
-  - administer-to-operate/manage-system-compliance/identify-applicable-regulations-and-compliance-requirements
+- administer-to-operate/manage-system-compliance/identify-applicable-regulations-and-compliance-requirements
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +16,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with obligation, source, effective date, review status.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

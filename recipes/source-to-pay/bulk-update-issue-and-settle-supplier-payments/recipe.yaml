@@ -1,16 +1,14 @@
 id: bulk-update-issue-and-settle-supplier-payments
-title: Issue and settle supplier payments Bulk Field Update
-summary: >-
-  Applies a bulk field update across issue and settle supplier payments records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when issue and settle supplier payments records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
+title: Check supplier payment proposals
+summary: Compare due invoices with payment proposals and pending settlements. Flag duplicate payment risk.
+business_value: Use this review to prepare for “Check supplier payment proposals”. Compare due invoices with payment proposals and pending settlements.
 plugin: dynamics-365-erp
 process_tags:
-  - source-to-pay/manage-accounts-payable/issue-and-settle-supplier-payments
+- source-to-pay/manage-accounts-payable/issue-and-settle-supplier-payments
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,19 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
+  - Excel
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with invoice, due amount, payment proposal, settlement status.
+- The review period and applicable policy or reference list.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

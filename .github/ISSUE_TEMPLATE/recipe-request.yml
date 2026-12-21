@@ -27,14 +27,14 @@ body:
     id: goal
     attributes:
       label: Goal
-      description: What should the recipe accomplish? Who is the user?
+      description: Who makes what decision? How does it differ from existing recipes for this process?
     validations:
       required: true
   - type: textarea
     id: inputs_outputs
     attributes:
       label: Inputs / outputs
-      description: What data does the recipe consume? What artifact does it produce?
+      description: Give sample fields and an expected result using fictional data. For briefs include the metric and cadence.
     validations:
       required: true
   - type: checkboxes

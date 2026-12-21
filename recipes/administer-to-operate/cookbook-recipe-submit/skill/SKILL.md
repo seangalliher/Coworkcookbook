@@ -7,7 +7,7 @@ compatibility: Microsoft 365 Copilot Cowork with the local browser (simple_brows
 metadata:
   category: productivity
   icon: BookAdd
-  version: "1.0.1-beta"
+  version: "1.0.2-beta"
   author: Sean Galliher
   updated: "2026-12-20"
 ---
@@ -101,6 +101,12 @@ Scrub: 2 findings - vendor e-mail replaced with <vendor email>; tenant URL remov
 ```
 
 ## Guardrails
+
+- Search the process first. If the same inputs support the same decision and output, improve the existing recipe. A new tool or title alone does not justify a separate entry.
+- Name the reader, input fields, decision rule and concrete output. Give a synthetic example and the expected result. For a brief, specify timing, the metric to check, exceptions and what to do next.
+- Use supplied examples in isolation. For connected work confirm the company, reporting window and scope. Separate proposed changes from execution. Require explicit approval for writes, sends or scheduling.
+- Keep old links working. For consolidation, retain a deprecated source with a direct mapping to the active recipe in taxonomy/redirects.yaml.
+- After a substantive rewrite, return to draft until the new prompt has its own verification evidence. Keep previous evidence clearly dated and separate.
 - Public publishing: nothing is submitted without the person's explicit approval of the preview.
 - Never ask for, see or type GitHub credentials; sign-in and MFA are handed to the person.
 - Never submit secrets, and never submit other people's personal data or customer data.

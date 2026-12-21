@@ -1,36 +1,36 @@
 id: bulk-update-measure-warehouse-performance
-title: Measure warehouse performance Bulk Field Update
-summary: >-
-  Applies a bulk field update across measure warehouse performance records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when measure warehouse performance records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
+title: Measure warehouse performance · Previous link
+summary: Compare picks per labor hour, order accuracy and backlog by warehouse and shift.
+business_value: Use this review to prepare for “Measure warehouse performance”. Compare picks per labor hour, order accuracy and backlog by warehouse and shift.
 plugin: dynamics-365-erp
 process_tags:
-  - inventory-to-deliver/analyze-warehouse-operations/measure-warehouse-performance
+- inventory-to-deliver/analyze-warehouse-operations/measure-warehouse-performance
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
-deprecated: false
+deprecated: true
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
+  - Excel
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with warehouse, shift, picks, labor hours, order accuracy, backlog.
+- The review period and applicable policy or reference list.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0
+deprecated_reason: Combined with inventory-to-deliver/configure-measure-warehouse-performance

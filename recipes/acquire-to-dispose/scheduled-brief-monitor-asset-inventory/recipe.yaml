@@ -1,39 +1,35 @@
 id: scheduled-brief-monitor-asset-inventory
-title: Monitor asset inventory Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing monitor asset inventory for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where monitor asset inventory stands.
+title: Monitor asset inventory · Email brief
+summary: Draft a private email after a cycle count. List missing counts, location mismatches and days since last count by asset.
+business_value: Use this brief to decide what needs attention after a cycle count. List missing counts, location mismatches and days since last count by asset.
 plugin: dynamics-365-erp
 process_tags:
-  - acquire-to-dispose/analyze-assets/monitor-asset-inventory
+- acquire-to-dispose/analyze-assets/monitor-asset-inventory
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
-status: verified
-last_verified_on: "2026-06-01"
-verified_against_cowork_build: "m365.cloud.microsoft 2026-06-01"
+status: draft
 deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
+  - Communications
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with tag, last count, expected site, observed site.
+- A named audience, reporting window and time zone.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

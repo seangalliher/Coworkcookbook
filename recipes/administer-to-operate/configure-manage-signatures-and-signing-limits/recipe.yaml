@@ -1,16 +1,14 @@
 id: configure-manage-signatures-and-signing-limits
-title: Manage signatures and signing limits Configuration Bulk Setup
-summary: >-
-  Applies a bulk configuration change to manage signatures and signing limits from an input Excel file, with validation and rollback support.
-business_value: >-
-  Eliminates the click-by-click burden of bulk configuration changes for manage signatures and signing limits, cutting setup time from days to minutes while preserving auditability.
-plugin: dynamics-365-erp
+title: Manage signatures and signing limits · Review checklist
+summary: Flag overlapping authority windows, missing delegations and proposed signing limit exceptions.
+business_value: Use this review to prepare for “Manage signatures and signing limits”. Flag overlapping authority windows, missing delegations and proposed signing
+  limit exceptions.
+plugin: none
 process_tags:
-  - administer-to-operate/manage-system-access-and-security/manage-signatures-and-signing-limits
+- administer-to-operate/manage-system-access-and-security/manage-signatures-and-signing-limits
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,25 +16,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
-    - plugin: dynamics-365-erp
-      action: form_open_menu_item
-    - plugin: dynamics-365-erp
-      action: form_set_control_values
-    - plugin: dynamics-365-erp
-      action: form_save_form
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with authority role, threshold, effective dates, conflicting delegation.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

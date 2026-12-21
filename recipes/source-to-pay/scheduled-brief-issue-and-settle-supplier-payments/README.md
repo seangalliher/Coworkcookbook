@@ -1,37 +1,29 @@
-# Issue and settle supplier payments Scheduled Email Brief
+# Check supplier payment proposals · Email brief
 
-Schedulable morning-brief email summarizing issue and settle supplier payments for the responsible owner; designed to run daily or weekly.
+Draft a private email before each payment run. Compare due invoices with payment proposals and pending settlements. Flag duplicate payment risk.
 
-## Business value
+## Inputs
 
-Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where issue and settle supplier payments stands.
+Invoice, due amount, payment proposal, settlement status.
 
-## What it does
+## How to use it
 
-Reads issue and settle supplier payments, computes a short brief, drafts an email, and is a strong candidate for a Cowork scheduled task.
-
-## Prerequisites
-
-- Dynamics 365 F&SCM access with the appropriate role
-- Cowork D365 ERP plugin enabled
-
-## Step-by-step
-
-1. Open Cowork and confirm the Dynamics 365 ERP plugin is toggled on for your session.
-2. Paste the prompt from `prompt.md` into a new task.
-3. Review the generated output and adjust scope as needed.
+1. Choose the reader, reporting period and time zone.
+2. Attach a relevant workbook or paste example rows with the prompt in `prompt.md`.
+3. Lead with the most consequential exception. Cite the affected reference and quantify its impact when possible. If there are no exceptions, state what you checked. Identify missing inputs separately. Do not create a mailbox draft.
 
 ## Expected output
 
-See the prompt for the specific deliverable(s). All generated files land in `Documents/Cowork/output/` in OneDrive.
+A subject line, a concise exception summary and one next step per unresolved item.
 
-![Cowork output captured against USMF](screenshots/01-cowork-output.png "Cowork audit output captured 2026-05-25")
+**Synthetic example.** Invoice I264 for $620 due Dec 18 appears in proposals P1 and P2. I265 due Dec 18 appears only in P1. No settlements posted. Look for this reference or amount in the draft: I264.
 
-## Skills used
+This produces text for review. Sending and scheduling are separate decisions.
 
-OOTB: Email, Communications
-Plugin actions: dynamics-365-erp/data_find_entity_type, dynamics-365-erp/data_find_entities_sql
+## Version history
+
+[Version 1.0.0](https://github.com/seangalliher/Coworkcookbook/tree/5ccfe0d426c18c1509067f6fdc3f82966ec0e05b/recipes/source-to-pay/scheduled-brief-issue-and-settle-supplier-payments) was verified on 2026-05-25. Its evidence applies only to that version.
 
 ## License
 
-CC-BY-4.0 — see repo `LICENSE`.
+CC BY 4.0. See the repository license.

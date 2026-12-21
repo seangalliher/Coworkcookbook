@@ -1,16 +1,14 @@
 id: bulk-update-plan-operational-allocation-and-investments
-title: Plan operational allocation and investments Bulk Field Update
-summary: >-
-  Applies a bulk field update across plan operational allocation and investments records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when plan operational allocation and investments records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
-plugin: dynamics-365-erp
+title: Plan operational allocation and investments · Proposal
+summary: Rank proposed investments by capacity, cost and expected benefit against stated constraints.
+business_value: Use this review to prepare for “Plan operational allocation and investments”. Rank proposed investments by capacity, cost and expected benefit against
+  stated constraints.
+plugin: none
 process_tags:
-  - forecast-to-plan/conduct-financial-planning/plan-operational-allocation-and-investments
+- forecast-to-plan/conduct-financial-planning/plan-operational-allocation-and-investments
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,19 +16,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with investment, cash need, capacity consumed, expected benefit.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

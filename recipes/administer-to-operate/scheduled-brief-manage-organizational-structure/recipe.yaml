@@ -1,16 +1,14 @@
 id: scheduled-brief-manage-organizational-structure
-title: Manage organizational structure Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing manage organizational structure for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where manage organizational structure stands.
-plugin: dynamics-365-erp
+title: Manage organizational structure · Email brief
+summary: Draft a private email when the hierarchy changes. Report effective-dated org changes, vacant manager roles and orphan teams only when changes occur.
+business_value: Use this brief to decide what needs attention when the hierarchy changes. Report effective-dated org changes, vacant manager roles and orphan teams
+  only when changes occur.
+plugin: none
 process_tags:
-  - administer-to-operate/administer-system-features/manage-organizational-structure
+- administer-to-operate/administer-system-features/manage-organizational-structure
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +16,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with team, manager role, effective date, reporting gap.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

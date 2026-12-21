@@ -1,36 +1,30 @@
 id: bulk-update-promote-employees
-title: Promote employees Bulk Field Update
-summary: >-
-  Applies a bulk field update across promote employees records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when promote employees records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
-plugin: dynamics-365-erp
+title: Review promotion paperwork · Previous link
+summary: Assemble approved personnel change requests for HR review. Never rank or promote workers automatically.
+business_value: Use this review to prepare for “Review promotion paperwork”. Assemble approved personnel change requests for HR review.
+plugin: none
 process_tags:
-  - hire-to-retire/manage-performance-and-growth/promote-employees
+- hire-to-retire/manage-performance-and-growth/promote-employees
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
-deprecated: false
+deprecated: true
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with anonymized request, approved effective date, missing evidence, HR reviewer.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0
+deprecated_reason: Combined with hire-to-retire/configure-promote-employees

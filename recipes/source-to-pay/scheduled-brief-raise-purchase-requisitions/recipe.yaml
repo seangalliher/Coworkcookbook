@@ -1,16 +1,14 @@
 id: scheduled-brief-raise-purchase-requisitions
-title: Raise purchase requisitions Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing raise purchase requisitions for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where raise purchase requisitions stands.
+title: Raise purchase requisitions · Email brief
+summary: Draft a private email before purchase review. Prepare a requisition draft from quantity, cost center and budget. Leave submission to the requester.
+business_value: Use this brief to decide what needs attention before purchase review. Prepare a requisition draft from quantity, cost center and budget.
 plugin: dynamics-365-erp
 process_tags:
-  - source-to-pay/procure-goods-and-services/raise-purchase-requisitions
+- source-to-pay/procure-goods-and-services/raise-purchase-requisitions
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
+  - Communications
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with requested item, quantity, cost center, funding evidence.
+- A named audience, reporting window and time zone.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

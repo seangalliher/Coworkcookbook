@@ -18,7 +18,8 @@ Please tick the boxes that apply and remove sections that don't.
 ## Checklist (for recipe PRs)
 
 - [ ] `recipe.yaml` validates against `schemas/recipe.schema.json`
-- [ ] All provenance fields populated (`generated_by`, `reviewed_by`, `last_verified_on`, `verified_against_cowork_build`)
+- [ ] Checked existing recipes for the same outcome and included a synthetic example with an expected result
+- [ ] Recorded provenance and reset rewritten prompts to draft unless verified again on the current version
 - [ ] If `mutates_data: true`, a `VERIFICATION.md` is included describing sandbox verification
 - [ ] Every image has non-empty alt text
 - [ ] Custom `skill/` (if present) honors Cowork limits: `SKILL.md` ≤ 1 MB, ≤ 20 companion files, ≤ 10 MB total
