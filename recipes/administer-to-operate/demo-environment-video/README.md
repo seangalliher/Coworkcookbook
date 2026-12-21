@@ -66,4 +66,6 @@ Custom: `demo-environment-video` — the installable artifact in `skill/`.
 
 Recipe content CC-BY-4.0 — see repo `LICENSE`. Skill scripts MIT — see `skill/LICENSE`.
 
-Not affiliated with Microsoft. Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks of Microsoft Corporation.
+Cowork Cookbook is an independent community project by Sean Galliher. It is not an official Microsoft product.
+
+Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks of Microsoft Corporation.

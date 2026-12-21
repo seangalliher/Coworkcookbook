@@ -64,5 +64,7 @@ contribution terms state.
 ## License
 Instructions and docs: CC BY 4.0. Scripts and tests: MIT. © 2026 Sean Galliher. See `LICENSE`.
 
-Not affiliated with Microsoft. Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks
+Cowork Cookbook is an independent community project by Sean Galliher. It is not an official Microsoft product.
+
+Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks
 of Microsoft Corporation.

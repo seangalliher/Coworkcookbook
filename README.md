@@ -8,7 +8,9 @@ A community catalog of prompt and skill "recipes" for **Microsoft Copilot Cowork
 
 This repository is the **source of truth** for the [Cowork Cookbook](https://github.com/seangalliher/CoworkCookBookWebApp) web app. Recipes live here as files; the website is a rendered/indexed view.
 
-> **Not affiliated with Microsoft.** Microsoft 365 Copilot, Cowork, and Dynamics 365 are trademarks of Microsoft Corporation. Use here is nominative fair use to describe interoperability.
+> **Cowork Cookbook is a personal project by Sean Galliher, a Microsoft employee.** The views and content shared here are my own and do not represent Microsoft.
+>
+> Microsoft 365 Copilot, Cowork, and Dynamics 365 are trademarks of Microsoft Corporation. Use here is nominative fair use to describe interoperability.
 
 ## What is a recipe?
 
