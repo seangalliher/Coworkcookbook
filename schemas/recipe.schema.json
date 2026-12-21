@@ -103,7 +103,7 @@
       "description": "draft = metadata only, prompt has NOT been run against a live Cowork tenant. verified = a person or an agent has executed the prompt in Cowork and checked the results against expected behavior, and last_verified_on / verified_against_cowork_build are populated."
     },
     "last_verified_on": { "type": "string", "format": "date", "description": "Required when status=verified. Omit for drafts." },
-    "verification_scope": { "const": "synthetic", "description": "Documented prompt test using fictional inputs only. No connected-system verification." },
+    "verification_scope": { "enum": ["synthetic", "erp-demo-limited"], "description": "Read-only verification with fictional inputs or a connected ERP demo run with documented limitations." },
     "verified_against_cowork_build": { "type": "string", "minLength": 1, "description": "Required when status=verified. Omit for drafts." },
     "deprecated": { "type": "boolean", "default": false },
     "deprecated_reason": { "type": "string" },

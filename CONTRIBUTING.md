@@ -31,6 +31,10 @@ Fork the repo, add a folder under `recipes/<process-area>/<recipe-slug>/` (see b
 
 For security disclosures, see [`SECURITY.md`](SECURITY.md). Do **not** file security issues publicly.
 
+## Connected ERP demo verification
+
+Use `verification_scope: erp-demo-limited` for a read-only Dynamics 365 ERP recipe that produced a usable result from a real demo company with disclosed limitations. Check the exact prompt version, source coverage, totals and actual deliverable. Record the date and service in metadata. Document any clarification, observed result, independent reconciliation and limitations in the README. Keep raw data, identifiable screenshots and private links out of the repository. Incomplete workbooks, missing evidence and unresolved material differences stay in draft.
+
 ## Synthetic verification
 
 A person or an agent may verify a read-only prompt by running its current version in Copilot Cowork with fictional inputs. Record the example, expected finding, test date, execution method and observed result in the README. Set `verification_scope` to `synthetic` and include the Cowork service and date in the build field. This verifies only the supplied-input path. Keep connected data, writes, sending and scheduling out of these tests. Never publish private task links or tenant data.

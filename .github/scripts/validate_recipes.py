@@ -77,6 +77,13 @@ def main() -> int:
         if isinstance(data, dict):
             slug = ry.parent.name
             entries[ry.parent.relative_to(RECIPES).as_posix()] = data
+            if data.get("verification_scope") == "erp-demo-limited":
+                doc = ry.with_name("README.md")
+                evidence = doc.read_text(encoding="utf-8") if doc.is_file() else ""
+                if data.get("plugin") != "dynamics-365-erp" or not all(
+                    part in evidence for part in ("## Verification", "Observed result", "Limitations", "Reconciliation")
+                ):
+                    errors.append(f"{rel}: document connected ERP results, reconciliation and limitations")
             if data.get("verification_scope") == "synthetic":
                 doc = ry.with_name("README.md")
                 evidence = doc.read_text(encoding="utf-8") if doc.is_file() else ""
