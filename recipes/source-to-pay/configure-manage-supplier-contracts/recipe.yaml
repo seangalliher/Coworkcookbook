@@ -1,16 +1,14 @@
 id: configure-manage-supplier-contracts
-title: Manage supplier contracts Configuration Bulk Setup
-summary: >-
-  Applies a bulk configuration change to manage supplier contracts from an input Excel file, with validation and rollback support.
-business_value: >-
-  Eliminates the click-by-click burden of bulk configuration changes for manage supplier contracts, cutting setup time from days to minutes while preserving auditability.
+title: Manage supplier contracts · Review checklist
+summary: Identify expiring supplier terms, approval gaps and open commitments before amendment.
+business_value: Use this review to prepare for “Manage supplier contracts”. Identify expiring supplier terms, approval gaps and open commitments before amendment.
 plugin: dynamics-365-erp
 process_tags:
-  - source-to-pay/manage-supplier-relationships/manage-supplier-contracts
+- source-to-pay/manage-supplier-relationships/manage-supplier-contracts
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,25 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
+  - Excel
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
-    - plugin: dynamics-365-erp
-      action: form_open_menu_item
-    - plugin: dynamics-365-erp
-      action: form_set_control_values
-    - plugin: dynamics-365-erp
-      action: form_save_form
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with contract, renewal date, open commitment, pending change.
+- The review period and applicable policy or reference list.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

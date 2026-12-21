@@ -31,6 +31,14 @@ Fork the repo, add a folder under `recipes/<process-area>/<recipe-slug>/` (see b
 
 For security disclosures, see [`SECURITY.md`](SECURITY.md). Do **not** file security issues publicly.
 
+## Before adding a prompt
+
+- Search the process first. If the same inputs support the same decision and output, improve the existing recipe. A new tool or title alone does not justify a separate entry.
+- Name the reader, input fields, decision rule and concrete output. Give a synthetic example and the expected result. For a brief, specify timing, the metric to check, exceptions and what to do next.
+- Use supplied examples in isolation. For connected work confirm the company, reporting window and scope. Separate proposed changes from execution. Require explicit approval for writes, sends or scheduling.
+- Keep old links working. For consolidation, retain a deprecated source with a direct mapping to the active recipe in taxonomy/redirects.yaml.
+- After a substantive rewrite, return to draft until the new prompt has its own verification evidence. Keep previous evidence clearly dated and separate.
+
 ## Repo conventions
 
 ### Licensing

@@ -1,16 +1,13 @@
 id: scheduled-brief-conduct-competitive-analysis
-title: Conduct competitive analysis Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing conduct competitive analysis for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where conduct competitive analysis stands.
-plugin: dynamics-365-erp
+title: Conduct competitive analysis · Email brief
+summary: Draft a private email monthly. Build a competitor evidence matrix with dated public sources and explicitly unknown items.
+business_value: Use this brief to decide what needs attention monthly. Build a competitor evidence matrix with dated public sources and explicitly unknown items.
+plugin: none
 process_tags:
-  - concept-to-market/analyze-marketing-operations/conduct-competitive-analysis
+- concept-to-market/analyze-marketing-operations/conduct-competitive-analysis
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with competitor, dated claim, evidence, unknown factor.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

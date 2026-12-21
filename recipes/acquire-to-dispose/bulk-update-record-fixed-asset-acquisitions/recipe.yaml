@@ -1,16 +1,14 @@
 id: bulk-update-record-fixed-asset-acquisitions
-title: Record fixed asset acquisitions Bulk Field Update
-summary: >-
-  Applies a bulk field update across record fixed asset acquisitions records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when record fixed asset acquisitions records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
+title: Record fixed asset acquisitions · Review checklist
+summary: Find received assets missing an acquisition record. Show invoice and asset references.
+business_value: Use this review to prepare for “Record fixed asset acquisitions”. Find received assets missing an acquisition record.
 plugin: dynamics-365-erp
 process_tags:
-  - acquire-to-dispose/acquire-assets/record-fixed-asset-acquisitions
+- acquire-to-dispose/acquire-assets/record-fixed-asset-acquisitions
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,19 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
+  - Excel
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with asset tag, receipt ID, invoice, acquisition voucher.
+- The review period and applicable policy or reference list.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

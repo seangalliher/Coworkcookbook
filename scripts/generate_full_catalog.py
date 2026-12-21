@@ -4,7 +4,8 @@ generate_full_catalog.py — bulk-generate draft recipes covering every BPC proc
 Outputs to recipes/<area>/<rid>/ directly (does NOT use seed_p021.py - that script
 remains the source of truth for the 28 hand-curated + validated recipes).
 
-Each L3 (process) node gets 2 draft recipes using a deterministic template rotation.
+Each process has up to two slots. Skip existing folders and reserved slots for
+scheduled briefs, configuration and bulk work. Author these by business outcome.
 All recipes are status: draft with placeholder screenshots and real MCP plugin action ids.
 
 Run: python scripts/generate_full_catalog.py
@@ -55,7 +56,7 @@ def titlecase(s: str) -> str:
 # 10 template verbs. Each produces a complete Recipe shell.
 # Fields: verb_slug, title_suffix, mutates, ootb, plugin_actions, recipe_type,
 # prompt_template, summary_template, business_value_template, what_template.
-TEMPLATES: List[Dict] = [
+TEMPLATES: List[Dict | None] = [
     {  # 0
         "verb": "audit",
         "title": "{Process} Completeness Audit",
@@ -110,24 +111,7 @@ TEMPLATES: List[Dict] = [
             "the output folder. Do not modify any data."
         ),
     },
-    {  # 3
-        "verb": "scheduled-brief",
-        "title": "{Process} Scheduled Email Brief",
-        "mutates": False,
-        "ootb": ["Email", "Communications"],
-        "plugin_actions": [("dynamics-365-erp", "data_find_entity_type"),
-                           ("dynamics-365-erp", "data_find_entities_sql")],
-        "summary": "Schedulable morning-brief email summarizing {process_lower} for the responsible owner; designed to run daily or weekly.",
-        "business_value": "Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where {process_lower} stands.",
-        "what": "Reads {process_lower}, computes a short brief, drafts an email, and is a strong candidate for a Cowork scheduled task.",
-        "prompt": (
-            "Using the Dynamics 365 ERP plugin against legal entity USMF, build a short morning brief on {process_lower} for "
-            "the responsible owner. Include: (a) top 5 items by impact today, (b) any anomalies vs the 7-day rolling average, "
-            "(c) recommended next actions. Draft an email to the owner (save to drafts, do not send). Also produce a "
-            "Communications-ready summary suitable for a Teams channel post. This recipe is a strong candidate for a Cowork "
-            "scheduled task - schedule for weekday mornings at 7am."
-        ),
-    },
+    None,  # 3 reserved for individually authored recipes
     {  # 4
         "verb": "demo-data",
         "title": "{Process} Demo Data Generator",
@@ -145,28 +129,7 @@ TEMPLATES: List[Dict] = [
             "in sandbox only, and never against a production legal entity."
         ),
     },
-    {  # 5
-        "verb": "configure",
-        "title": "{Process} Configuration Bulk Setup",
-        "mutates": True,
-        "ootb": ["Excel"],
-        "plugin_actions": [("dynamics-365-erp", "data_find_entity_type"),
-                           ("dynamics-365-erp", "data_update_entities"),
-                           ("dynamics-365-erp", "form_open_menu_item"),
-                           ("dynamics-365-erp", "form_set_control_values"),
-                           ("dynamics-365-erp", "form_save_form")],
-        "summary": "Applies a bulk configuration change to {process_lower} from an input Excel file, with validation and rollback support.",
-        "business_value": "Eliminates the click-by-click burden of bulk configuration changes for {process_lower}, cutting setup time from days to minutes while preserving auditability.",
-        "what": "Reads a configuration Excel file, validates each row, then applies updates via the D365 ERP plugin.",
-        "prompt": (
-            "Using the Dynamics 365 ERP plugin against legal entity USMF (sandbox first!), read an attached configuration "
-            "Excel file containing one row per {process_lower} target with the new field values. Validate every row before "
-            "applying anything (required fields present, valid references, no duplicates). Produce a 'validation' workbook "
-            "showing which rows would succeed vs fail and why. Pause and ask me to approve before applying any changes. After "
-            "approval, apply the validated changes and emit a confirmation workbook with before/after values. WARNING: this "
-            "recipe modifies data - sandbox first."
-        ),
-    },
+    None,  # 5 reserved for individually authored recipes
     {  # 6
         "verb": "ppt-exec",
         "title": "{Process} Executive PowerPoint Deck",
@@ -218,24 +181,7 @@ TEMPLATES: List[Dict] = [
             "should render correctly in Teams, Outlook Adaptive Card preview, and the Adaptive Cards designer. Do not modify any data."
         ),
     },
-    {  # 9
-        "verb": "bulk-update",
-        "title": "{Process} Bulk Field Update",
-        "mutates": True,
-        "ootb": ["Excel"],
-        "plugin_actions": [("dynamics-365-erp", "data_find_entity_type"),
-                           ("dynamics-365-erp", "data_update_entities")],
-        "summary": "Applies a bulk field update across {process_lower} records from an input list, with dry-run preview before commit.",
-        "business_value": "Avoids the click-by-click drudgery (and risk of inconsistency) when {process_lower} records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.",
-        "what": "Reads target record IDs + desired field values, previews changes, then applies them after explicit approval.",
-        "prompt": (
-            "Using the Dynamics 365 ERP plugin against legal entity USMF (sandbox first!), apply a bulk field update to "
-            "{process_lower} records. Input format: I'll provide a list of record IDs and the new value(s). Produce a dry-run "
-            "preview workbook showing every proposed change (before / after / status). Pause and ask for approval. After I "
-            "approve, apply the changes and emit a confirmation workbook. WARNING: this recipe modifies data - sandbox only, "
-            "and have a rollback plan."
-        ),
-    },
+    None,  # 9 reserved for individually authored recipes
 ]
 
 
@@ -273,6 +219,8 @@ def main() -> int:
                 v2 = (v1 + 1) % 10
             for verb_idx in (v1, v2):
                 tmpl = TEMPLATES[verb_idx]
+                if tmpl is None:
+                    continue
                 l3_slug = l3_node["id"].split("/")[-1]
                 rid_raw = f"{tmpl['verb']}-{l3_slug}"
                 rid = cap_id(rid_raw, 78)
@@ -302,10 +250,9 @@ def main() -> int:
                 prompt_body = tmpl["prompt"].format(**vars_)
                 # Write files
                 folder = REPO / "recipes" / area_l1 / rid
-                if folder.exists() and rid in PROTECTED:
+                if folder.exists():
                     skipped_protected += 1
                     continue
-                # Don't blast existing folders unless they're ours to overwrite
                 folder.mkdir(parents=True, exist_ok=True)
                 (folder / "screenshots").mkdir(exist_ok=True)
                 # Build recipe.yaml
@@ -419,7 +366,9 @@ version: "1.0.0"
         l1_node = by_id[l1_id]
         skill_slug = f"d365-{l1_id}"
         sd = skills_root / skill_slug
-        sd.mkdir(exist_ok=True)
+        if sd.exists():
+            continue
+        sd.mkdir()
         # Find all L2/L3 under this L1
         l2s = sorted({n["title"] for n in nodes if n.get("parent") == l1_id})
         l3s_under = sorted({n["title"] for n in nodes if n["level"] == "process" and n["id"].startswith(l1_id + "/")})
@@ -496,7 +445,9 @@ These entities are NOT queryable via the plugin's OData surface - if asked for t
         skill_slug = f"d365-{l2_node['id'].replace('/', '-')}"
         skill_slug = cap_id(skill_slug, 78)
         sd = skills_root / skill_slug
-        sd.mkdir(exist_ok=True)
+        if sd.exists():
+            continue
+        sd.mkdir()
         body = f"""---
 name: D365 {l2_node['title']} Expert
 description: A Dynamics 365 F&SCM expert scoped to the {l2_node['title']} area (a level-2 subdomain of {by_id[l1_id]['title']}) - covers {len(l3s_under_l2)} L3 processes.
@@ -531,7 +482,7 @@ GL=2017, AR=through 2023-11, Production=2016-11/12, Service=through 2016-12-30, 
         skills_written += 1
 
     print(f"Wrote {written} draft recipes")
-    print(f"Skipped {skipped_protected} protected (hand-curated) recipes")
+    print(f"Skipped {skipped_protected} existing recipes")
     print(f"Wrote {skills_written} domain-scoped Cowork skills under skills/")
     return 0
 

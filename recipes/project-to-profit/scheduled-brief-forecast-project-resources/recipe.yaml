@@ -1,16 +1,14 @@
 id: scheduled-brief-forecast-project-resources
-title: Forecast project resources Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing forecast project resources for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where forecast project resources stands.
+title: Forecast project resources · Email brief
+summary: Draft a private email weekly. Weekly staffing gap by project role, required hours and booked capacity.
+business_value: Use this brief to decide what needs attention weekly. Weekly staffing gap by project role, required hours and booked capacity.
 plugin: dynamics-365-erp
 process_tags:
-  - project-to-profit/plan-projects/forecast-project-resources
+- project-to-profit/plan-projects/forecast-project-resources
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
+min_plugin_version: 1.0.0
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +16,20 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
+  - Communications
   plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - plugin: dynamics-365-erp
+    action: data_find_entity_type
+  - plugin: dynamics-365-erp
+    action: data_find_entities_sql
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with project role, needed hours, booked hours, coverage gap.
+- A named audience, reporting window and time zone.
+- Optional Dynamics 365 ERP read access for a confirmed company if no rows are provided.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

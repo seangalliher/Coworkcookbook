@@ -1,16 +1,13 @@
 id: scheduled-brief-define-notification-channels
-title: Define notification channels Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing define notification channels for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where define notification channels stands.
-plugin: dynamics-365-erp
+title: Define notification channels · Email brief
+summary: Draft a private email when routing rules change. Validate channel, event and intended audience. Preview delivery using a test recipient.
+business_value: Use this brief to decide what needs attention when routing rules change. Validate channel, event and intended audience.
+plugin: none
 process_tags:
-  - administer-to-operate/manage-notifications-alerts/define-notification-channels
+- administer-to-operate/manage-notifications-alerts/define-notification-channels
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with event, proposed channel, approved audience, recipient mismatch.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

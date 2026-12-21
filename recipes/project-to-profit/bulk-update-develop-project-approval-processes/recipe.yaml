@@ -1,16 +1,13 @@
 id: bulk-update-develop-project-approval-processes
-title: Develop project approval processes Bulk Field Update
-summary: >-
-  Applies a bulk field update across develop project approval processes records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when develop project approval processes records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
-plugin: dynamics-365-erp
+title: Develop project approval processes · Proposal
+summary: Map approval thresholds to roles, escalation paths and exceptions.
+business_value: Use this review to prepare for “Develop project approval processes”. Map approval thresholds to roles, escalation paths and exceptions.
+plugin: none
 process_tags:
-  - project-to-profit/develop-project-strategy/develop-project-approval-processes
+- project-to-profit/develop-project-strategy/develop-project-approval-processes
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,19 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with approval amount, threshold, accountable role, escalation.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

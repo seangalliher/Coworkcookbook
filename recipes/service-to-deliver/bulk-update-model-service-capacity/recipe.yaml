@@ -1,36 +1,30 @@
 id: bulk-update-model-service-capacity
-title: Model service capacity Bulk Field Update
-summary: >-
-  Applies a bulk field update across model service capacity records from an input list, with dry-run preview before commit.
-business_value: >-
-  Avoids the click-by-click drudgery (and risk of inconsistency) when model service capacity records need a coordinated change - and the dry-run preview catches mistakes before they hit the system.
-plugin: dynamics-365-erp
+title: Model service capacity · Previous link
+summary: Compare projected service workload with staffed hours and response targets by region.
+business_value: Use this review to prepare for “Model service capacity”. Compare projected service workload with staffed hours and response targets by region.
+plugin: none
 process_tags:
-  - service-to-deliver/plan-service-work/model-service-capacity
+- service-to-deliver/plan-service-work/model-service-capacity
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
-deprecated: false
+deprecated: true
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with region, available hours, projected workload, response target.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0
+deprecated_reason: Combined with service-to-deliver/configure-model-service-capacity

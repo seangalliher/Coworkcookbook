@@ -1,16 +1,13 @@
 id: scheduled-brief-prepare-to-go-live
-title: Prepare to go live Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing prepare to go live for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where prepare to go live stands.
-plugin: dynamics-365-erp
+title: Prepare to go live · Email brief
+summary: Draft a private email before go-live. Compile a go-live decision log with unresolved blockers, evidence and sign-off owners.
+business_value: Use this brief to decide what needs attention before go-live. Compile a go-live decision log with unresolved blockers, evidence and sign-off owners.
+plugin: none
 process_tags:
-  - administer-to-operate/implement-solutions/prepare-to-go-live
+- administer-to-operate/implement-solutions/prepare-to-go-live
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with milestone, blocker, sign-off role, evidence gap.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

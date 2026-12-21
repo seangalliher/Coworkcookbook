@@ -1,16 +1,13 @@
 id: scheduled-brief-finalize-work-orders
-title: Finalize work orders Scheduled Email Brief
-summary: >-
-  Schedulable morning-brief email summarizing finalize work orders for the responsible owner; designed to run daily or weekly.
-business_value: >-
-  Replaces a daily manual spreadsheet stitch with an automatic brief so owners walk into standup already knowing where finalize work orders stands.
-plugin: dynamics-365-erp
+title: Finalize work orders · Email brief
+summary: Draft a private email at day end. List work orders blocked by missing time, parts, customer confirmation or billing data.
+business_value: Use this brief to decide what needs attention at day end. List work orders blocked by missing time, parts, customer confirmation or billing data.
+plugin: none
 process_tags:
-  - service-to-deliver/deliver-services/finalize-work-orders
+- service-to-deliver/deliver-services/finalize-work-orders
 recipe_type: prompt
 difficulty: intermediate
 mutates_data: false
-min_plugin_version: "1.0.0"
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,20 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Email
-    - Communications
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_find_entities_sql
+  - Communications
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with work order, missing time, unused parts, billing hold.
+- A named audience, reporting window and time zone.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0

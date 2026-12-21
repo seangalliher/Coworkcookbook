@@ -1,16 +1,13 @@
 id: configure-manage-cases-and-requests
-title: Manage cases and requests Configuration Bulk Setup
-summary: >-
-  Applies a bulk configuration change to manage cases and requests from an input Excel file, with validation and rollback support.
-business_value: >-
-  Eliminates the click-by-click burden of bulk configuration changes for manage cases and requests, cutting setup time from days to minutes while preserving auditability.
-plugin: dynamics-365-erp
+title: Manage cases and requests · Review checklist
+summary: Route anonymized case summaries by category, age and confidentiality requirements.
+business_value: Use this review to prepare for “Manage cases and requests”. Route anonymized case summaries by category, age and confidentiality requirements.
+plugin: none
 process_tags:
-  - hire-to-retire/manage-workplace-compliance/manage-cases-and-requests
+- hire-to-retire/manage-workplace-compliance/manage-cases-and-requests
 recipe_type: prompt
 difficulty: intermediate
-mutates_data: true
-min_plugin_version: "1.0.0"
+mutates_data: false
 generated_by: copilot
 reviewed_by: seangalliher
 status: draft
@@ -18,25 +15,15 @@ deprecated: false
 license: CC-BY-4.0
 uses_skills:
   ootb:
-    - Excel
-  plugin:
-    - plugin: dynamics-365-erp
-      action: data_find_entity_type
-    - plugin: dynamics-365-erp
-      action: data_update_entities
-    - plugin: dynamics-365-erp
-      action: form_open_menu_item
-    - plugin: dynamics-365-erp
-      action: form_set_control_values
-    - plugin: dynamics-365-erp
-      action: form_save_form
+  - Excel
+  plugin: []
   custom: []
 prerequisites:
-  - Dynamics 365 F&SCM access with the appropriate role
-  - Cowork D365 ERP plugin enabled
+- A scoped, authorized export or example rows with case code, category, access restriction, queue age.
+- The review period and applicable policy or reference list.
 youtube: []
 authors:
-  - github: seangalliher
-    name: Sean Galliher
-created: "2026-05-24"
-version: "1.0.0"
+- github: seangalliher
+  name: Sean Galliher
+created: '2026-05-24'
+version: 2.0.0
