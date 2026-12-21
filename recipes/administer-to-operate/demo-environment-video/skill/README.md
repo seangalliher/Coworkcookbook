@@ -72,5 +72,7 @@ python3 /mnt/user-config/skills/demo-environment-video/tests/selftest.py --out w
 Instructions and docs: CC BY 4.0. Scripts, templates and tests: MIT. © 2026 Sean Galliher.
 See `LICENSE`.
 
-Not affiliated with Microsoft. Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks of
+Cowork Cookbook is an independent community project by Sean Galliher. It is not an official Microsoft product.
+
+Microsoft 365 Copilot, Cowork and Dynamics 365 are trademarks of
 Microsoft Corporation.
