@@ -1,0 +1,17 @@
+id: "work-iq-first-visit"
+title: "Check whether a technician can finish in one visit"
+summary: "Compare Field Service incident requirements and technician bookings with ERP van stock and reserved parts."
+plugin: "business-apps"
+process_tags: ["service-to-deliver/manage-service-work/allocate-service-parts-inventory"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

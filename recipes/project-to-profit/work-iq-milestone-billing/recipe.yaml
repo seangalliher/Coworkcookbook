@@ -1,0 +1,17 @@
+id: "work-iq-milestone-billing"
+title: "Prepare a milestone billing review"
+summary: "Compare client acceptance email and signed contract terms to ERP billing milestones and previous invoices."
+plugin: "business-apps"
+process_tags: ["project-to-profit/manage-project-financials/invoice-project-milestones"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

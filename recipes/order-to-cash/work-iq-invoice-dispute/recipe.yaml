@@ -1,0 +1,17 @@
+id: "work-iq-invoice-dispute"
+title: "Trace a disputed delivery charge"
+summary: "Reconcile a customer service case and signed quote against freight lines on the invoice and packing slips."
+plugin: "business-apps"
+process_tags: ["order-to-cash/manage-accounts-receivable/issue-sales-invoices"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

@@ -1,0 +1,17 @@
+id: "work-iq-line-readiness"
+title: "Check a production start after a supplier delay"
+summary: "Compare the supplier’s latest email with BOM requirements, confirmed inbound receipts and reserved stock."
+plugin: "business-apps"
+process_tags: ["plan-to-produce/plan-production-operations/modify-production-plan"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]
