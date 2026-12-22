@@ -1,0 +1,17 @@
+id: "work-iq-staffing-gap"
+title: "Compare approved staffing to project demand"
+summary: "Compare approved ERP positions with aggregate role requirements in project plans."
+plugin: "business-apps"
+process_tags: ["hire-to-retire/recruit-and-onboard-talent/list-open-positions"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

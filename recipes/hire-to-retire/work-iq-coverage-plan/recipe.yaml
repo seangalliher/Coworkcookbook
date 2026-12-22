@@ -1,0 +1,17 @@
+id: "work-iq-coverage-plan"
+title: "Check project coverage against training days"
+summary: "Match aggregate shift capacity in ERP to published training dates and client coverage commitments."
+plugin: "business-apps"
+process_tags: ["hire-to-retire/manage-time-and-attendance/manage-shifts"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

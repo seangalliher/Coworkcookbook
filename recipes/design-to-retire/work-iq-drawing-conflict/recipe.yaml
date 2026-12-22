@@ -1,0 +1,17 @@
+id: "work-iq-drawing-conflict"
+title: "Find purchasing conflicts after a drawing revision"
+summary: "Match the latest approved SharePoint drawing register to ERP BOM revisions and open purchase lines."
+plugin: "business-apps"
+process_tags: ["design-to-retire/manage-active-products/process-change-requests"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

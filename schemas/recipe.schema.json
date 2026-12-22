@@ -41,6 +41,7 @@
       "type": "string",
       "description": "The Cowork plugin a recipe depends on. 'none' means the recipe runs on built-in Cowork skills alone - it may still ship an installable custom skill of its own, recorded in uses_skills.custom.",
       "enum": [
+        "business-apps",
         "dynamics-365-erp",
         "dynamics-365-cs",
         "dynamics-365-sales",

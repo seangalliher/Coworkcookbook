@@ -1,0 +1,17 @@
+id: "work-iq-handoff-check"
+title: "Trace a winning quote into an ERP order"
+summary: "Compare the accepted Dynamics 365 Sales quote and signed customer terms with the linked ERP sales order."
+plugin: "business-apps"
+process_tags: ["prospect-to-quote/estimate-and-quote-sales/confirm-purchase-details"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

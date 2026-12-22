@@ -1,0 +1,17 @@
+id: "work-iq-promise-check"
+title: "Can we deliver what we promised?"
+summary: "Compare the latest customer email with ERP order lines, unreserved stock and confirmed transport slots."
+plugin: "business-apps"
+process_tags: ["order-to-cash/manage-sales-orders/enter-sales-orders"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

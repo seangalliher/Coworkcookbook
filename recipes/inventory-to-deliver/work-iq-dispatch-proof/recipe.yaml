@@ -1,0 +1,17 @@
+id: "work-iq-dispatch-proof"
+title: "Check a carrier’s pickup claim"
+summary: "Reconcile carrier email timestamps with ERP load, packing slip and dispatch records."
+plugin: "business-apps"
+process_tags: ["inventory-to-deliver/manage-freight-and-transportation/print-shipping-documentation"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]

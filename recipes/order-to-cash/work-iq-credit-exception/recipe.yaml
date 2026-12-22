@@ -1,0 +1,17 @@
+id: "work-iq-credit-exception"
+title: "Explain a credit hold before the account call"
+summary: "Match the collections notes and remittance email to posted payments, open invoices and the current credit limit."
+plugin: "business-apps"
+process_tags: ["order-to-cash/manage-credit-and-collections/manage-customer-collections"]
+recipe_type: "prompt"
+difficulty: "intermediate"
+mutates_data: false
+generated_by: "copilot"
+reviewed_by: "seangalliher"
+status: "draft"
+license: "CC-BY-4.0"
+uses_skills: {"ootb": [], "plugin": [], "custom": []}
+authors: [{"github": "seangalliher", "name": "Sean Galliher"}]
+created: "2026-12-21"
+version: "1.0.0"
+prerequisites: ["Business Applications in Work IQ (preview) connected in Cowork, with permission to read the named sources."]
