@@ -1,26 +1,132 @@
-name: publish
+name: Publish Cookbook
 on:
   push:
     branches: [main]
+    paths:
+      - 'recipes/**'
+      - 'taxonomy/**'
+      - 'schemas/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: cookbook-publication
+  cancel-in-progress: false
+
 jobs:
-  notify-webapp:
+  publish:
+    if: github.repository == 'seangalliher/Coworkcookbook' && github.ref == 'refs/heads/main' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - environment: cookbook-staging
+            url: https://nice-wave-0ef93cb10.7.azurestaticapps.net
+          - environment: cookbook-production
+            url: https://coworkcookbook.com
+    environment:
+      name: ${{ matrix.environment }}
+      url: ${{ matrix.url }}
     steps:
-      - name: Dispatch 'recipes-updated' to the web app repo
-        env:
-          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+      - name: Read latest merged recipes
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+          path: recipes-src
+          persist-credentials: false
+
+      - name: Package skills from the approved catalog
+        working-directory: recipes-src
         run: |
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::warning::DISPATCH_TOKEN not set; skipping web-app notification."
-            exit 0
-          fi
-          curl -fsSL -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/seangalliher/CoworkCookBookWebApp/dispatches \
-            -d "{\"event_type\":\"recipes-updated\",\"client_payload\":{\"sha\":\"$GITHUB_SHA\"}}"
+          set -euo pipefail
+          test -z "$(find recipes taxonomy schemas -type l -print -quit)"
+          echo "RECIPE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/bundles"
+          for dir in recipes/*/skill; do
+            test -d "$dir" || continue
+            parent=$(dirname "$dir")
+            id=$(basename "$parent")
+            [[ "$id" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
+            cp -r "$dir" "$RUNNER_TEMP/bundles/$id"
+            zipfile="$PWD/$parent/skill.zip"
+            rm -f "$zipfile"
+            (cd "$RUNNER_TEMP/bundles" && zip -qr "$zipfile" "$id")
+            (cd "$parent" && sha256sum skill.zip > skill.zip.sha256)
+          done
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Read private website with a read-only deploy key
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: seangalliher/CoworkCookBookWebApp
+          ref: main
+          ssh-key: ${{ secrets.WEBSITE_READ_KEY }}
+          persist-credentials: false
+          path: website
+          sparse-checkout: web
+
+      - name: Build and check the static site without publishing private logs or source maps
+        env:
+          VITE_API_BASE: ${{ vars.API_BASE }}
+          VITE_APPINSIGHTS_CONNECTION_STRING: ${{ vars.APPINSIGHTS_CONNECTION_STRING }}
+        run: |
+          set -euo pipefail
+          test -n "$VITE_API_BASE" && test -n "$VITE_APPINSIGHTS_CONNECTION_STRING" || exit 1
+          cd website/web
+          npm ci --ignore-scripts --no-audit --no-fund > /dev/null 2>&1
+          npm run build:catalog -- --recipes-path ../../recipes-src > /dev/null 2>&1
+          npm run build > /dev/null 2>&1
+          find dist -type f -name '*.map' -delete
+          test -z "$(find dist \( -type l -o -name .git -o -name '.env*' -o -name '*.tsx' \) -print -quit)"
+          node <<'NODE'
+          const fs = require('node:fs');
+          const {recipes} = require('./dist/data/catalog.json');
+          if (!recipes.length) throw Error('Empty catalog');
+          for (const {id} of recipes) {
+            for (const file of [`dist/recipes/${id}/index.html`, `dist/data/recipes/${id}.json`]) {
+              if (!fs.existsSync(file)) throw Error('Missing public recipe file: ' + id);
+            }
+          }
+          console.log('Verified', recipes.length, 'recipe pages and data files');
+          NODE
+          mv dist ../../site
+          cd ../..
+          rm -rf website
+          test -s site/staticwebapp.config.json
+          test -s site/sitemap.xml
+          test -s site/llms.txt
+
+      - name: Publish only the static site
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: site
+          skip_app_build: true
+          skip_api_build: true
+          production_branch: main
+
+      - name: Confirm live catalog and entry page match this build
+        env:
+          SITE_URL: ${{ matrix.url }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..15}; do
+            if curl -fsSL --max-time 20 "$SITE_URL/data/catalog.json?build=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/catalog" &&
+               cmp -s site/data/catalog.json "$RUNNER_TEMP/catalog" &&
+               curl -fsSL --max-time 20 "$SITE_URL/?build=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/home" &&
+               cmp -s site/index.html "$RUNNER_TEMP/home"; then
+              echo "Published and verified $RECIPE_SHA on $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
