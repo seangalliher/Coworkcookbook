@@ -47,8 +47,8 @@ jobs:
           test -z "$(find recipes taxonomy schemas -type l -print -quit)"
           echo "RECIPE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/bundles"
-          for dir in recipes/*/skill; do
-            test -d "$dir" || continue
+          while IFS= read -r -d '' file; do
+            dir=$(dirname "$file")
             parent=$(dirname "$dir")
             id=$(basename "$parent")
             [[ "$id" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]
@@ -57,7 +57,8 @@ jobs:
             rm -f "$zipfile"
             (cd "$RUNNER_TEMP/bundles" && zip -qr "$zipfile" "$id")
             (cd "$parent" && sha256sum skill.zip > skill.zip.sha256)
-          done
+          done < <(find recipes -type f -path '*/skill/SKILL.md' -print0)
+          test -n "$(find "$RUNNER_TEMP/bundles" -name SKILL.md -print -quit)"
 
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -90,12 +91,27 @@ jobs:
           const fs = require('node:fs');
           const {recipes} = require('./dist/data/catalog.json');
           if (!recipes.length) throw Error('Empty catalog');
+          const crypto = require('node:crypto');
+          const hashes = [];
           for (const {id} of recipes) {
             for (const file of [`dist/recipes/${id}/index.html`, `dist/data/recipes/${id}.json`]) {
               if (!fs.existsSync(file)) throw Error('Missing public recipe file: ' + id);
             }
           }
-          console.log('Verified', recipes.length, 'recipe pages and data files');
+          for (const id of fs.readdirSync(process.env.RUNNER_TEMP + '/bundles')) {
+            if (!recipes.some(r => r.id === id)) continue;
+            const meta = JSON.parse(fs.readFileSync(`dist/data/recipes/${id}.json`));
+            const file = `assets/${id}/skill.zip`;
+            const hash = crypto.createHash('sha256').update(fs.readFileSync('dist/' + file)).digest('hex');
+            if (!meta.skill_zip?.available || meta.skill_zip.sha256 !== hash ||
+                !fs.readFileSync('dist/' + file + '.sha256','utf8').startsWith(hash)) {
+              throw Error('Invalid skill package: ' + id);
+            }
+            hashes.push(hash + '  ' + file);
+          }
+          if (!hashes.length) throw Error('No skill packages');
+          fs.writeFileSync(process.env.RUNNER_TEMP + '/skills.sha256', hashes.join('\n') + '\n');
+          console.log('Verified', recipes.length, 'recipe pages and', hashes.length, 'skill packages');
           NODE
           mv dist ../../site
           cd ../..
@@ -124,6 +140,10 @@ jobs:
                cmp -s site/data/catalog.json "$RUNNER_TEMP/catalog" &&
                curl -fsSL --max-time 20 "$SITE_URL/?build=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/home" &&
                cmp -s site/index.html "$RUNNER_TEMP/home"; then
+              while read -r hash file; do
+                curl --retry 3 --retry-all-errors -fsSL --max-time 30 "$SITE_URL/$file?build=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/download.zip"
+                echo "$hash  $RUNNER_TEMP/download.zip" | sha256sum --check --quiet
+              done < "$RUNNER_TEMP/skills.sha256"
               echo "Published and verified $RECIPE_SHA on $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
