@@ -38,6 +38,7 @@ jobs:
         with:
           ref: main
           path: recipes-src
+          fetch-depth: 0 # Recipe update dates come from the public commit history.
           persist-credentials: false
 
       - name: Package skills from the approved catalog
